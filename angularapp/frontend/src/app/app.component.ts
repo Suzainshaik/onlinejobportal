@@ -17,6 +17,7 @@ import { AuthService } from './services/auth.service';
             <a routerLink="/" class="transition hover:text-white">Home</a>
             <a routerLink="/jobs" class="transition hover:text-white">Jobs</a>
             <a routerLink="/dashboard" *ngIf="auth.isAuthenticated()" class="transition hover:text-white">Dashboard</a>
+            <a routerLink="/admin" *ngIf="auth.isAuthenticated() && auth.getRole() === 'SuperAdmin'" class="transition hover:text-white">Admin</a>
             <a routerLink="/login" *ngIf="!auth.isAuthenticated()" class="transition hover:text-white">Login</a>
             <a routerLink="/register" *ngIf="!auth.isAuthenticated()" class="transition hover:text-white">Register</a>
             <button *ngIf="auth.isAuthenticated()" (click)="logout()" class="rounded-full border border-slate-700/70 bg-slate-900/90 px-4 py-2 text-sm text-slate-100 transition hover:border-sky-400 hover:text-white">Logout</button>

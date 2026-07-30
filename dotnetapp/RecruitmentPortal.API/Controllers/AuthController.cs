@@ -34,6 +34,9 @@ namespace RecruitmentPortal.API.Controllers
             if (await _db.Users.AnyAsync(u => u.Username == model.Username || u.Email == model.Email))
                 return BadRequest("User already exists");
 
+            var requestedRole = string.IsNullOrWhiteSpace(model.Role) ? Roles.Candidate : model.Role;
+            var isRecruiterRequest = requestedRole == Roles.Recruiter;
+
             var user = new User
             {
                 UserId = Guid.NewGuid(),
@@ -42,12 +45,25 @@ namespace RecruitmentPortal.API.Controllers
                 FirstName = model.FirstName,
                 LastName = model.LastName,
                 PasswordHash = BCrypt.Net.BCrypt.HashPassword(model.Password),
-                Role = string.IsNullOrWhiteSpace(model.Role) ? Roles.Candidate : model.Role,
+                Role = Roles.Candidate,
                 PhoneNumber = string.Empty,
                 IsActive = true
             };
 
             _db.Users.Add(user);
+            if (isRecruiterRequest)
+            {
+                _db.RecruiterProfiles.Add(new RecruiterProfile
+                {
+                    RecruiterProfileId = Guid.NewGuid(),
+                    UserId = user.UserId,
+                    CompanyName = string.Empty,
+                    CompanyWebsite = string.Empty,
+                    Designation = string.Empty,
+                    ApprovalStatus = RecruiterApprovalStatus.Pending
+                });
+            }
+
             try
             {
                 await _db.SaveChangesAsync();
@@ -57,6 +73,9 @@ namespace RecruitmentPortal.API.Controllers
                 var inner = ex.InnerException?.Message ?? ex.Message;
                 return BadRequest(new { error = "Database save failed", details = inner });
             }
+
+            if (isRecruiterRequest)
+                return Ok(new { message = "User registered. Recruiter accounts require admin approval before recruiter access is enabled." });
 
             return Ok(new { message = "User registered" });
         }

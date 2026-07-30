@@ -42,7 +42,10 @@ import { FormsModule } from '@angular/forms';
         </div>
         <div>
           <label class="block text-sm font-medium text-slate-300">Role</label>
-          <input [(ngModel)]="role" placeholder="Role (optional)" class="input-glow mt-2 w-full rounded-2xl border border-slate-700 bg-slate-950/90 px-4 py-3 text-slate-100 outline-none transition focus:border-fuchsia-400 focus:ring-2 focus:ring-fuchsia-500/20" />
+          <select [(ngModel)]="role" class="input-glow mt-2 w-full rounded-2xl border border-slate-700 bg-slate-950/90 px-4 py-3 text-slate-100 outline-none transition focus:border-fuchsia-400 focus:ring-2 focus:ring-fuchsia-500/20">
+            <option *ngFor="let option of roles" [value]="option">{{ option }}</option>
+          </select>
+          <p *ngIf="role === 'Recruiter'" class="mt-2 text-xs text-slate-400">Recruiter accounts require admin approval before recruiter access is enabled.</p>
         </div>
       </div>
       <button (click)="submit()" class="mt-8 w-full rounded-full bg-gradient-to-r from-fuchsia-500 to-sky-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-fuchsia-500/20 transition hover:-translate-y-0.5 hover:shadow-fuchsia-500/30">Register</button>
@@ -50,7 +53,8 @@ import { FormsModule } from '@angular/forms';
   `
 })
 export class RegisterComponent{
-  firstName=''; lastName=''; username=''; email=''; password=''; role='';
+  roles = ['Candidate', 'Recruiter'];
+  firstName=''; lastName=''; username=''; email=''; password=''; role='Candidate';
   constructor(private http: HttpClient, private router: Router){}
-  submit(){ const body={ username:this.username,email:this.email,password:this.password,firstName:this.firstName,lastName:this.lastName,role:this.role}; this.http.post('/api/auth/register', body).subscribe(()=>{ alert('Registered'); this.router.navigateByUrl('/login'); }, e=> alert(e?.message||'Register failed')); }
+  submit(){ const body={ username:this.username,email:this.email,password:this.password,firstName:this.firstName,lastName:this.lastName,role:this.role}; this.http.post('/api/auth/register', body).subscribe(()=>{ alert('Registered'); this.router.navigateByUrl('/login'); }, e=> alert(e?.error?.details ?? e?.error ?? e?.message || 'Register failed')); }
 }
