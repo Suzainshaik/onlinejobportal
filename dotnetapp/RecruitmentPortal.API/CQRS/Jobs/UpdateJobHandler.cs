@@ -1,6 +1,5 @@
 using System.Threading;
 using System.Threading.Tasks;
-using AutoMapper;
 using MediatR;
 using RecruitmentPortal.API.Profiles;
 using RecruitmentPortal.Persistence.Interfaces;
@@ -10,12 +9,10 @@ namespace RecruitmentPortal.API.CQRS.Jobs
     public class UpdateJobHandler : IRequestHandler<UpdateJobCommand, JobDto>
     {
         private readonly IUnitOfWork _uow;
-        private readonly IMapper _mapper;
 
-        public UpdateJobHandler(IUnitOfWork uow, IMapper mapper)
+        public UpdateJobHandler(IUnitOfWork uow)
         {
             _uow = uow;
-            _mapper = mapper;
         }
 
         public async Task<JobDto> Handle(UpdateJobCommand request, CancellationToken cancellationToken)
@@ -31,7 +28,7 @@ namespace RecruitmentPortal.API.CQRS.Jobs
             _uow.Jobs.Update(job);
             await _uow.CompleteAsync();
 
-            return _mapper.Map<JobDto>(job);
+            return new JobDto(job.JobId, job.RecruiterId, job.Title, job.Description, job.Status);
         }
     }
 }

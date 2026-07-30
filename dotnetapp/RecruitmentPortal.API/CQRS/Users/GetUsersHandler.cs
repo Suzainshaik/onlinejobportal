@@ -2,27 +2,25 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using AutoMapper;
 using MediatR;
 using RecruitmentPortal.Persistence.Interfaces;
+using RecruitmentPortal.API.Profiles;
 
 namespace RecruitmentPortal.API.CQRS.Users
 {
-    public class GetUsersHandler : IRequestHandler<GetUsersQuery, IEnumerable<RecruitmentPortal.API.Profiles.UserDto>>
+    public class GetUsersHandler : IRequestHandler<GetUsersQuery, IEnumerable<UserDto>>
     {
         private readonly IUnitOfWork _uow;
-        private readonly IMapper _mapper;
 
-        public GetUsersHandler(IUnitOfWork uow, IMapper mapper)
+        public GetUsersHandler(IUnitOfWork uow)
         {
             _uow = uow;
-            _mapper = mapper;
         }
 
-        public async Task<IEnumerable<RecruitmentPortal.API.Profiles.UserDto>> Handle(GetUsersQuery request, CancellationToken cancellationToken)
+        public async Task<IEnumerable<UserDto>> Handle(GetUsersQuery request, CancellationToken cancellationToken)
         {
             var users = await _uow.Users.GetAllAsync();
-            return users.Select(u => _mapper.Map<RecruitmentPortal.API.Profiles.UserDto>(u));
+            return users.Select(u => new UserDto(u.UserId, u.Username, u.Email, u.Role, u.IsActive));
         }
     }
 }

@@ -1,6 +1,5 @@
 using System.Threading;
 using System.Threading.Tasks;
-using AutoMapper;
 using MediatR;
 using RecruitmentPortal.API.Profiles;
 using RecruitmentPortal.Domain.Entities;
@@ -10,12 +9,10 @@ namespace RecruitmentPortal.API.CQRS.Jobs
 {
     public class CreateJobHandler : IRequestHandler<CreateJobCommand, JobDto>
     {
-        private readonly IMapper _mapper;
         private readonly IUnitOfWork _uow;
 
-        public CreateJobHandler(IMapper mapper, IUnitOfWork uow)
+        public CreateJobHandler(IUnitOfWork uow)
         {
-            _mapper = mapper;
             _uow = uow;
         }
 
@@ -37,7 +34,7 @@ namespace RecruitmentPortal.API.CQRS.Jobs
 
             await _uow.Jobs.AddAsync(job);
             await _uow.CompleteAsync();
-            return _mapper.Map<JobDto>(job);
+            return new JobDto(job.JobId, job.RecruiterId, job.Title, job.Description, job.Status);
         }
     }
 }

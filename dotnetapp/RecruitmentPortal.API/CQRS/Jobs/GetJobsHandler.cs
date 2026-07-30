@@ -1,7 +1,6 @@
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using AutoMapper;
 using MediatR;
 using RecruitmentPortal.API.Models;
 using RecruitmentPortal.API.Profiles;
@@ -12,12 +11,10 @@ namespace RecruitmentPortal.API.CQRS.Jobs
     public class GetJobsHandler : IRequestHandler<GetJobsQuery, PagedResult<JobDto>>
     {
         private readonly IUnitOfWork _uow;
-        private readonly IMapper _mapper;
 
-        public GetJobsHandler(IUnitOfWork uow, IMapper mapper)
+        public GetJobsHandler(IUnitOfWork uow)
         {
             _uow = uow;
-            _mapper = mapper;
         }
 
         public async Task<PagedResult<JobDto>> Handle(GetJobsQuery request, CancellationToken cancellationToken)
@@ -44,7 +41,7 @@ namespace RecruitmentPortal.API.CQRS.Jobs
 
             var skip = (request.Page - 1) * request.PageSize;
             var items = all.Skip(skip).Take(request.PageSize).ToList();
-            var dtos = items.Select(j => _mapper.Map<JobDto>(j));
+            var dtos = items.Select(j => new JobDto(j.JobId, j.RecruiterId, j.Title, j.Description, j.Status));
 
             return new PagedResult<JobDto>
             {
