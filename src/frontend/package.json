@@ -1,0 +1,18 @@
+{
+  "name": "recruitment-portal-frontend",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "start": "http-server ./ -p 4200 -c-1",
+    "build": "echo \"Build placeholder\""
+  },
+  "dependencies": {
+    "@angular/common": "^16.0.0",
+    "@angular/core": "^16.0.0",
+    "@angular/material": "^16.0.0",
+    "rxjs": "^7.8.0"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}

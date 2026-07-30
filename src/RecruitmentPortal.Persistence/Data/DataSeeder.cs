@@ -1,0 +1,58 @@
+using System;
+using System.Threading.Tasks;
+using RecruitmentPortal.Domain.Entities;
+
+namespace RecruitmentPortal.Persistence.Data
+{
+    public class DataSeeder
+    {
+        private readonly ApplicationDbContext _db;
+        public DataSeeder(ApplicationDbContext db) => _db = db;
+
+        public async Task SeedAsync()
+        {
+            await _db.Database.EnsureCreatedAsync();
+
+            if (await _db.Users.AnyAsync()) return;
+
+            var admin = new User
+            {
+                UserId = Guid.NewGuid(),
+                Username = "admin",
+                Email = "admin@portal.com",
+                FirstName = "Super",
+                LastName = "Admin",
+                PasswordHash = BCrypt.Net.BCrypt.HashPassword("Admin@123"),
+                Role = "SuperAdmin",
+                IsActive = true
+            };
+
+            var recruiter = new User
+            {
+                UserId = Guid.NewGuid(),
+                Username = "recruiter",
+                Email = "recruiter@portal.com",
+                FirstName = "Default",
+                LastName = "Recruiter",
+                PasswordHash = BCrypt.Net.BCrypt.HashPassword("Recruiter@123"),
+                Role = "Recruiter",
+                IsActive = true
+            };
+
+            var candidate = new User
+            {
+                UserId = Guid.NewGuid(),
+                Username = "candidate",
+                Email = "candidate@portal.com",
+                FirstName = "Default",
+                LastName = "Candidate",
+                PasswordHash = BCrypt.Net.BCrypt.HashPassword("Candidate@123"),
+                Role = "Candidate",
+                IsActive = true
+            };
+
+            await _db.Users.AddRangeAsync(admin, recruiter, candidate);
+            await _db.SaveChangesAsync();
+        }
+    }
+}

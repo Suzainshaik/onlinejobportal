@@ -1,0 +1,35 @@
+using System;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using RecruitmentPortal.Domain.Entities;
+using RecruitmentPortal.Domain.Enums;
+using RecruitmentPortal.API.Services;
+
+namespace RecruitmentPortal.API.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    public class InterviewsController : ControllerBase
+    {
+        private readonly MediatR.IMediator _mediator;
+
+        public InterviewsController(MediatR.IMediator mediator) => _mediator = mediator;
+
+        [Authorize(Roles = Roles.Recruiter + "," + Roles.SuperAdmin)]
+        [HttpPost]
+        public async Task<IActionResult> Schedule([FromBody] Interview model)
+        {
+            var appDto = new RecruitmentPortal.API.Profiles.ApplicationDto(model.ApplicationId, Guid.Empty, Guid.Empty, "");
+            await _mediator.Send(new RecruitmentPortal.API.CQRS.Interviews.ScheduleInterviewCommand(appDto, model.ScheduledDate, model.InterviewType, model.MeetingLink));
+            return CreatedAtAction(nameof(Get), new { id = model.InterviewId }, model);
+        }
+
+        [HttpGet("{id}")]
+        public async Task<IActionResult> Get(Guid id)
+        {
+            var interview = await _mediator.Send(new RecruitmentPortal.API.CQRS.Interviews.ScheduleInterviewCommand(null, DateTime.MinValue, null, null));
+            return Ok(interview);
+        }
+    }
+}
