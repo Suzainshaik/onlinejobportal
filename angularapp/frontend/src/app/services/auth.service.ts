@@ -1,20 +1,63 @@
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable, map } from 'rxjs';
+
+export interface AuthResponse {
+  token: string;
+  refreshToken?: string;
+}
+
+export interface RegisterRequest {
+  username: string;
+  email: string;
+  password: string;
+  firstName: string;
+  lastName: string;
+  role?: string;
+}
+
+@Injectable({ providedIn: 'root' })
 export class AuthService {
   private tokenKey = 'token';
 
-  login(username: string, password: string): Promise<any> {
-    return fetch('/api/auth/login', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ username, password })
-    }).then(r => r.json()).then(data => {
-      if (data.token) localStorage.setItem(this.tokenKey, data.token);
-      return data;
-    });
+  constructor(private http: HttpClient) {}
+
+  login(username: string, password: string): Observable<AuthResponse> {
+    return this.http.post<AuthResponse>('/api/auth/login', { username, password }).pipe(
+      map(data => {
+        if (data?.token) {
+          localStorage.setItem(this.tokenKey, data.token);
+        }
+        return data;
+      })
+    );
   }
 
-  logout() { localStorage.removeItem(this.tokenKey); }
+  register(payload: RegisterRequest): Observable<any> {
+    return this.http.post('/api/auth/register', payload);
+  }
 
-  getToken() { return localStorage.getItem(this.tokenKey); }
+  logout(): void {
+    localStorage.removeItem(this.tokenKey);
+  }
 
-  isAuthenticated() { return !!this.getToken(); }
+  getToken(): string | null {
+    return localStorage.getItem(this.tokenKey);
+  }
+
+  isAuthenticated(): boolean {
+    return !!this.getToken();
+  }
+
+  getRole(): string | null {
+    const token = this.getToken();
+    if (!token) return null;
+
+    try {
+      const payload = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+      return payload['http://schemas.microsoft.com/ws/2008/06/identity/claims/role'] || payload['role'] || null;
+    } catch {
+      return null;
+    }
+  }
 }
