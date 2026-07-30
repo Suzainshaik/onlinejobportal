@@ -24,6 +24,7 @@ namespace RecruitmentPortal.Persistence.Data
                 FirstName = "Super",
                 LastName = "Admin",
                 PasswordHash = BCrypt.Net.BCrypt.HashPassword("Admin@123"),
+                PhoneNumber = string.Empty,
                 Role = "SuperAdmin",
                 IsActive = true
             };
@@ -36,6 +37,7 @@ namespace RecruitmentPortal.Persistence.Data
                 FirstName = "Default",
                 LastName = "Recruiter",
                 PasswordHash = BCrypt.Net.BCrypt.HashPassword("Recruiter@123"),
+                PhoneNumber = string.Empty,
                 Role = "Recruiter",
                 IsActive = true
             };
@@ -48,9 +50,12 @@ namespace RecruitmentPortal.Persistence.Data
                 FirstName = "Default",
                 LastName = "Candidate",
                 PasswordHash = BCrypt.Net.BCrypt.HashPassword("Candidate@123"),
+                PhoneNumber = string.Empty,
                 Role = "Candidate",
                 IsActive = true
             };
+
+            Console.WriteLine($"Seeding users: admin.PhoneNumber={admin.PhoneNumber}, recruiter.PhoneNumber={recruiter.PhoneNumber}, candidate.PhoneNumber={candidate.PhoneNumber}");
 
             await _db.Users.AddRangeAsync(admin, recruiter, candidate);
             await _db.SaveChangesAsync();
