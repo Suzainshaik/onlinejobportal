@@ -1,0 +1,3 @@
+/* Minimal styles; Tailwind used via CDN in index.html */
+html,body { height:100%; }
+body { background:#0f172a; color:#fff; font-family: Inter, system-ui, sans-serif; }

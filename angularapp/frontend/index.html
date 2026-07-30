@@ -2,468 +2,224 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Recruitment Portal</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              brand: {
-                50: '#eef2ff',
-                100: '#e0e7ff',
-                200: '#c7d2fe',
-                300: '#a5b4fc',
-                400: '#818cf8',
-                500: '#6366f1',
-                600: '#4f46e5',
-                700: '#4338ca',
-                800: '#3730a3',
-                900: '#312e81'
-              }
-            }
-          }
-        }
-      };
+      tailwind.config = { theme: { extend: { colors: { brand: { 50: '#eef2ff',100: '#e0e7ff',200: '#c7d2fe',300: '#a5b4fc',400: '#818cf8',500: '#6366f1',600: '#4f46e5',700: '#4338ca',800: '#3730a3',900: '#312e81' } } } } };
     </script>
   </head>
   <body class="bg-slate-950 text-slate-100 antialiased">
-    <div class="min-h-screen bg-[radial-gradient(circle_at_top,_rgba(99,102,241,0.3),_transparent_35%),radial-gradient(circle_at_bottom_right,_rgba(56,189,248,0.2),_transparent_30%)]">
-      <header class="mx-auto flex max-w-7xl items-center justify-between px-6 py-6 sm:px-8">
-        <div>
-          <p class="text-sm uppercase tracking-[0.35em] text-sky-300/80">Recruitment Portal</p>
-          <h1 class="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">Connect candidates with recruiters</h1>
-          <p class="mt-3 max-w-2xl text-slate-300">Modern job posting, resume upload, and secure login using your backend API.</p>
+    <div id="app" class="min-h-screen">
+      <nav class="bg-slate-900/60 border-b border-slate-800 backdrop-blur sticky top-0 z-40">
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+          <div class="flex items-center gap-4">
+            <a href="#/" class="text-sky-300 font-semibold">Recruitment Portal</a>
+            <div class="hidden sm:flex items-center gap-2 text-slate-400 text-sm">
+              <a href="#/" class="px-3 py-2 hover:text-white">Home</a>
+              <a href="#/jobs" class="px-3 py-2 hover:text-white">Jobs</a>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div id="navUser" class="text-sm text-slate-300">Guest</div>
+            <a id="navLogin" href="#/login" class="px-3 py-2 rounded-full bg-slate-800 hover:bg-slate-700">Login</a>
+            <a id="navRegister" href="#/register" class="px-3 py-2 rounded-full border border-slate-700 hover:bg-slate-800">Register</a>
+            <button id="navLogout" class="hidden px-3 py-2 rounded-full bg-rose-600 hover:brightness-95">Logout</button>
+          </div>
         </div>
-        <button id="logoutButton" class="hidden rounded-full border border-slate-700 bg-slate-900/70 px-5 py-2 text-sm text-slate-100 transition hover:border-slate-500 hover:bg-slate-800">Logout</button>
-      </header>
+      </nav>
 
-      <main class="mx-auto max-w-7xl px-6 pb-16 sm:px-8">
-        <section class="grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
-          <div class="space-y-6">
-            <div class="rounded-[2rem] border border-slate-800/80 bg-slate-900/70 p-8 shadow-[0_35px_120px_-40px_rgba(15,23,42,0.8)] backdrop-blur-xl">
-              <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-                <div class="space-y-3">
-                  <p class="text-sm uppercase tracking-[0.35em] text-sky-300/80">Fast, intelligent hiring</p>
-                  <h2 class="text-4xl font-semibold text-white sm:text-5xl">A sleek application portal for recruiters and candidates.</h2>
-                  <p class="max-w-xl text-slate-400">Browse jobs, register users, upload resumes, and manage applications — all integrated with your ASP.NET backend endpoints.</p>
-                </div>
-                <div class="rounded-3xl bg-slate-950/70 p-6 text-center ring-1 ring-slate-700/60">
-                  <span class="block text-sm text-slate-400">API status</span>
-                  <p id="apiStatus" class="mt-2 text-3xl font-semibold text-emerald-400">Checking...</p>
-                </div>
-              </div>
-            </div>
-
-            <div id="authPanel" class="grid gap-6 lg:grid-cols-2">
-              <div class="rounded-3xl border border-slate-800/80 bg-slate-900/70 p-6 shadow-lg">
-                <h3 class="text-xl font-semibold text-white">Welcome back</h3>
-                <p class="mt-2 text-slate-400">Login to access job posting, resume uploads, and application tracking.</p>
-                <div class="mt-6 space-y-4">
-                  <div>
-                    <label class="mb-2 block text-sm font-medium text-slate-300">Username or email</label>
-                    <input id="loginUsername" type="text" class="w-full rounded-3xl border border-slate-700 bg-slate-950 px-4 py-3 text-slate-100 outline-none transition focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20" />
-                  </div>
-                  <div>
-                    <label class="mb-2 block text-sm font-medium text-slate-300">Password</label>
-                    <input id="loginPassword" type="password" class="w-full rounded-3xl border border-slate-700 bg-slate-950 px-4 py-3 text-slate-100 outline-none transition focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20" />
-                  </div>
-                  <button id="loginButton" class="w-full rounded-3xl bg-gradient-to-r from-sky-500 to-indigo-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-sky-500/20 transition hover:scale-[1.01]">Login</button>
-                </div>
-              </div>
-
-              <div class="rounded-3xl border border-slate-800/80 bg-slate-900/70 p-6 shadow-lg">
-                <h3 class="text-xl font-semibold text-white">Create an account</h3>
-                <p class="mt-2 text-slate-400">Register as a candidate, recruiter, or admin. Role defaults to Candidate if empty.</p>
-                <div class="mt-6 space-y-4">
-                  <div class="grid gap-4 sm:grid-cols-2">
-                    <input id="registerFirstName" type="text" placeholder="First name" class="rounded-3xl border border-slate-700 bg-slate-950 px-4 py-3 text-slate-100 outline-none" />
-                    <input id="registerLastName" type="text" placeholder="Last name" class="rounded-3xl border border-slate-700 bg-slate-950 px-4 py-3 text-slate-100 outline-none" />
-                  </div>
-                  <input id="registerUsername" type="text" placeholder="Username" class="w-full rounded-3xl border border-slate-700 bg-slate-950 px-4 py-3 text-slate-100 outline-none" />
-                  <input id="registerEmail" type="email" placeholder="Email" class="w-full rounded-3xl border border-slate-700 bg-slate-950 px-4 py-3 text-slate-100 outline-none" />
-                  <input id="registerPassword" type="password" placeholder="Password" class="w-full rounded-3xl border border-slate-700 bg-slate-950 px-4 py-3 text-slate-100 outline-none" />
-                  <input id="registerRole" type="text" placeholder="Role (Candidate, Recruiter, SuperAdmin)" class="w-full rounded-3xl border border-slate-700 bg-slate-950 px-4 py-3 text-slate-100 outline-none" />
-                  <button id="registerButton" class="w-full rounded-3xl border border-slate-700 bg-slate-900 px-5 py-3 text-sm font-semibold text-slate-100 transition hover:border-slate-500 hover:bg-slate-800">Register</button>
-                </div>
-              </div>
-            </div>
-
-            <div id="alertContainer" class="rounded-3xl border border-rose-500/20 bg-rose-500/10 p-5 text-rose-100 hidden"></div>
-          </div>
-
-          <div class="space-y-6">
-            <div class="rounded-[2rem] border border-slate-800/80 bg-slate-900/70 p-8 shadow-xl">
-              <div class="flex items-center justify-between gap-4">
-                <div>
-                  <h3 class="text-xl font-semibold text-white">Quick actions</h3>
-                  <p class="mt-2 text-slate-400">Use your access token to post jobs, upload resumes, and apply with a click.</p>
-                </div>
-                <span id="userBadge" class="rounded-3xl bg-slate-800 px-4 py-2 text-sm text-slate-300"></span>
-              </div>
-
-              <div class="mt-8 grid gap-4 sm:grid-cols-2">
-                <button id="showJobsButton" class="rounded-3xl bg-slate-800 px-5 py-4 text-left text-white transition hover:bg-slate-700">Browse jobs</button>
-                <button id="showDashboardButton" class="rounded-3xl bg-slate-800 px-5 py-4 text-left text-white transition hover:bg-slate-700">My dashboard</button>
-              </div>
-            </div>
-
-            <div class="rounded-[2rem] border border-slate-800/80 bg-slate-900/70 p-8 shadow-xl">
-              <h3 class="text-xl font-semibold text-white">Live job feed</h3>
-              <p class="mt-2 text-slate-400">Search open roles and apply instantly if you're signed in.</p>
-              <div class="mt-6 grid gap-3 sm:grid-cols-2">
-                <input id="searchInput" type="search" placeholder="Search jobs" class="rounded-3xl border border-slate-700 bg-slate-950 px-4 py-3 text-slate-100 outline-none" />
-                <input id="locationInput" type="text" placeholder="Filter by location" class="rounded-3xl border border-slate-700 bg-slate-950 px-4 py-3 text-slate-100 outline-none" />
-              </div>
-              <button id="searchButton" class="mt-4 rounded-3xl bg-gradient-to-r from-sky-500 to-indigo-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-sky-500/20">Refresh jobs</button>
-            </div>
-          </div>
-        </section>
-
-        <section id="jobsSection" class="mt-10 space-y-6">
-          <div class="flex items-center justify-between gap-4 rounded-[2rem] border border-slate-800/80 bg-slate-900/70 p-6 shadow-xl">
-            <div>
-              <h2 class="text-2xl font-semibold text-white">Available jobs</h2>
-              <p class="text-slate-400">All active listings served from your API.</p>
-            </div>
-            <span id="jobCount" class="rounded-full bg-slate-800 px-4 py-2 text-sm text-slate-300"></span>
-          </div>
-          <div id="jobsGrid" class="grid gap-6"></div>
-        </section>
-
-        <section id="dashboardSection" class="mt-10 hidden space-y-8">
-          <div class="grid gap-6 lg:grid-cols-2">
-            <div class="rounded-[2rem] border border-slate-800/80 bg-slate-900/70 p-6 shadow-xl">
-              <h2 class="text-2xl font-semibold text-white">Post a new job</h2>
-              <p class="mt-2 text-slate-400">Recruiters and admins can publish a new position.</p>
-              <div class="mt-6 space-y-4">
-                <input id="jobTitle" type="text" placeholder="Role title" class="w-full rounded-3xl border border-slate-700 bg-slate-950 px-4 py-3 text-slate-100 outline-none" />
-                <input id="jobLocation" type="text" placeholder="Location" class="w-full rounded-3xl border border-slate-700 bg-slate-950 px-4 py-3 text-slate-100 outline-none" />
-                <textarea id="jobDescription" rows="4" placeholder="Description" class="w-full rounded-3xl border border-slate-700 bg-slate-950 px-4 py-3 text-slate-100 outline-none"></textarea>
-                <button id="postJobButton" class="w-full rounded-3xl bg-gradient-to-r from-teal-500 to-cyan-500 px-5 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/20">Post job</button>
-              </div>
-            </div>
-
-            <div class="rounded-[2rem] border border-slate-800/80 bg-slate-900/70 p-6 shadow-xl">
-              <h2 class="text-2xl font-semibold text-white">Upload your resume</h2>
-              <p class="mt-2 text-slate-400">Candidates can upload a resume file that is sent to the API.</p>
-              <div class="mt-6 space-y-4">
-                <input id="resumeFile" type="file" accept=".pdf,.doc,.docx" class="w-full rounded-3xl border border-slate-700 bg-slate-950 px-4 py-3 text-slate-100 outline-none file:mr-4 file:rounded-full file:border-0 file:bg-slate-800 file:px-4 file:py-2 file:text-sm file:text-slate-100" />
-                <button id="uploadResumeButton" class="w-full rounded-3xl bg-gradient-to-r from-violet-500 to-fuchsia-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-fuchsia-500/20">Upload resume</button>
-                <p id="resumePath" class="text-sm text-slate-400"></p>
-              </div>
-            </div>
-          </div>
-        </section>
-      </main>
+      <main class="mx-auto max-w-6xl p-6" id="view"></main>
     </div>
 
+    <template id="tpl-home">
+      <section class="grid gap-8 lg:grid-cols-[1.4fr_0.8fr]">
+        <div class="space-y-6">
+          <div class="rounded-2xl p-6 bg-gradient-to-b from-slate-900/60 to-slate-900/40 border border-slate-800">
+            <h2 class="text-3xl font-semibold">Hire faster. Apply easier.</h2>
+            <p class="mt-2 text-slate-400">Browse open roles, register, and apply. Recruiters can post jobs and manage applications.</p>
+            <div class="mt-4 flex gap-3">
+              <a href="#/jobs" class="rounded-3xl bg-gradient-to-r from-sky-500 to-indigo-500 px-4 py-2 text-white">Browse Jobs</a>
+              <a href="#/register" class="rounded-3xl border border-slate-700 px-4 py-2 text-slate-200">Create account</a>
+            </div>
+          </div>
+
+          <div id="homeJobs" class="grid gap-4"></div>
+        </div>
+
+        <aside class="space-y-6">
+          <div class="rounded-2xl p-6 bg-slate-900 border border-slate-800">
+            <h3 class="font-semibold">API Status</h3>
+            <p id="apiStatusSmall" class="mt-2 text-emerald-400">Checking...</p>
+          </div>
+          <div class="rounded-2xl p-6 bg-slate-900 border border-slate-800">
+            <h3 class="font-semibold">Quick actions</h3>
+            <div class="mt-3 flex flex-col gap-2">
+              <a href="#/login" class="text-sm text-slate-300">Sign in</a>
+              <a href="#/register" class="text-sm text-slate-300">Create account</a>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </template>
+
+    <template id="tpl-jobs">
+      <section>
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-2xl font-semibold">Available jobs</h2>
+          <div id="jobsBadge" class="text-sm text-slate-300"></div>
+        </div>
+        <div id="jobsList" class="grid gap-4"></div>
+      </section>
+    </template>
+
+    <template id="tpl-login">
+      <section class="max-w-md mx-auto">
+        <div class="rounded-2xl p-6 bg-slate-900 border border-slate-800">
+          <h2 class="text-xl font-semibold">Sign in</h2>
+          <div class="mt-4 space-y-3">
+            <input id="f_login_username" placeholder="Username or email" class="w-full rounded-lg p-3 bg-slate-950 border border-slate-700" />
+            <input id="f_login_password" type="password" placeholder="Password" class="w-full rounded-lg p-3 bg-slate-950 border border-slate-700" />
+            <button id="f_login_submit" class="w-full rounded-3xl bg-gradient-to-r from-sky-500 to-indigo-500 p-3 text-white">Login</button>
+          </div>
+        </div>
+      </section>
+    </template>
+
+    <template id="tpl-register">
+      <section class="max-w-xl mx-auto">
+        <div class="rounded-2xl p-6 bg-slate-900 border border-slate-800">
+          <h2 class="text-xl font-semibold">Create account</h2>
+          <div class="mt-4 grid gap-3">
+            <div class="grid sm:grid-cols-2 gap-3">
+              <input id="f_reg_first" placeholder="First name" class="rounded-lg p-3 bg-slate-950 border border-slate-700" />
+              <input id="f_reg_last" placeholder="Last name" class="rounded-lg p-3 bg-slate-950 border border-slate-700" />
+            </div>
+            <input id="f_reg_username" placeholder="Username" class="rounded-lg p-3 bg-slate-950 border border-slate-700" />
+            <input id="f_reg_email" placeholder="Email" class="rounded-lg p-3 bg-slate-950 border border-slate-700" />
+            <input id="f_reg_password" type="password" placeholder="Password" class="rounded-lg p-3 bg-slate-950 border border-slate-700" />
+            <input id="f_reg_role" placeholder="Role (Candidate|Recruiter|SuperAdmin) - optional" class="rounded-lg p-3 bg-slate-950 border border-slate-700" />
+            <button id="f_reg_submit" class="rounded-3xl bg-slate-800 p-3 text-white">Register</button>
+          </div>
+        </div>
+      </section>
+    </template>
+
+    <template id="tpl-dashboard-candidate">
+      <section>
+        <h2 class="text-2xl font-semibold">Candidate Dashboard</h2>
+        <div class="mt-4 grid gap-4">
+          <div class="rounded-2xl p-4 bg-slate-900 border border-slate-800">
+            <h3 class="font-semibold">Upload Resume</h3>
+            <input id="f_resume_file" type="file" accept=".pdf,.doc,.docx" class="mt-2" />
+            <button id="f_resume_upload" class="mt-3 rounded-3xl bg-violet-500 p-2 text-white">Upload</button>
+            <p id="f_resume_path" class="mt-2 text-slate-400"></p>
+          </div>
+          <div id="candidateApps" class="rounded-2xl p-4 bg-slate-900 border border-slate-800">Your applications will appear here.</div>
+        </div>
+      </section>
+    </template>
+
+    <template id="tpl-dashboard-recruiter">
+      <section>
+        <h2 class="text-2xl font-semibold">Recruiter Dashboard</h2>
+        <div class="mt-4 grid gap-4">
+          <div class="rounded-2xl p-4 bg-slate-900 border border-slate-800">
+            <h3 class="font-semibold">Post a Job</h3>
+            <input id="f_job_title" placeholder="Title" class="mt-2 rounded-lg p-2 bg-slate-950 border border-slate-700" />
+            <input id="f_job_location" placeholder="Location" class="mt-2 rounded-lg p-2 bg-slate-950 border border-slate-700" />
+            <textarea id="f_job_desc" placeholder="Description" class="mt-2 rounded-lg p-2 bg-slate-950 border border-slate-700"></textarea>
+            <button id="f_job_post" class="mt-3 rounded-3xl bg-teal-500 p-2 text-black">Post job</button>
+          </div>
+        </div>
+      </section>
+    </template>
+
+    <template id="tpl-dashboard-admin">
+      <section>
+        <h2 class="text-2xl font-semibold">Admin Dashboard</h2>
+        <div class="mt-4">Administration tools will go here.</div>
+      </section>
+    </template>
+
+    <div id="toast" class="fixed right-6 bottom-6 hidden rounded-lg bg-slate-800 p-4 text-sm"></div>
+
     <script>
-      const API_BASE = (() => {
-        const host = window.location.hostname;
-        const port = window.location.port;
-        const origin = window.location.protocol + '//' + window.location.hostname;
+      // Simple SPA router + reuse of API helpers from previous static page
+      const BASE = (function(){
+        const host = window.location.hostname; const port = window.location.port;
         if (port === '8081') return `http://${host}:8080/api`;
         if (window.location.protocol === 'https:') return `${window.location.protocol}//${window.location.host}/api`;
         return `http://${host}:8080/api`;
       })();
 
-      const state = {
-        jobs: [],
-        user: null,
-        resumePath: '',
-        activeSection: 'jobs'
-      };
+      function showToast(msg, ok=true){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.remove('hidden'); t.classList.toggle('bg-emerald-600', ok); t.classList.toggle('bg-rose-600', !ok); setTimeout(()=>t.classList.add('hidden'),3000); }
 
-      const elements = {
-        apiStatus: document.getElementById('apiStatus'),
-        logoutButton: document.getElementById('logoutButton'),
-        userBadge: document.getElementById('userBadge'),
-        authPanel: document.getElementById('authPanel'),
-        dashboardSection: document.getElementById('dashboardSection'),
-        jobsSection: document.getElementById('jobsSection'),
-        jobsGrid: document.getElementById('jobsGrid'),
-        jobCount: document.getElementById('jobCount'),
-        alertContainer: document.getElementById('alertContainer'),
-        searchInput: document.getElementById('searchInput'),
-        locationInput: document.getElementById('locationInput'),
-        showJobsButton: document.getElementById('showJobsButton'),
-        showDashboardButton: document.getElementById('showDashboardButton'),
-        loginButton: document.getElementById('loginButton'),
-        registerButton: document.getElementById('registerButton'),
-        postJobButton: document.getElementById('postJobButton'),
-        uploadResumeButton: document.getElementById('uploadResumeButton'),
-        resumeFile: document.getElementById('resumeFile')
-      };
-
-      async function apiRequest(path, options = {}) {
-        const token = localStorage.getItem('token');
-        const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
-        if (token) headers.Authorization = `Bearer ${token}`;
-        const response = await fetch(`${API_BASE}${path}`, {
-          credentials: 'include',
-          ...options,
-          headers,
-        });
-        if (!response.ok) {
-          const message = await response.text();
-          throw new Error(message || response.statusText);
-        }
-        return response.json();
+      async function apiRequest(path, opts={}){
+        const token=localStorage.getItem('token');
+        const headers=Object.assign({'Content-Type':'application/json'}, opts.headers||{});
+        if (token) headers.Authorization=`Bearer ${token}`;
+        const res = await fetch(BASE+path, Object.assign({credentials:'include', headers}, opts));
+        if (!res.ok){ const text=await res.text(); throw new Error(text||res.statusText); }
+        return res.status===204?null:res.json();
       }
 
-      function showAlert(message, type = 'error') {
-        elements.alertContainer.classList.remove('hidden', 'border-rose-500/20', 'bg-rose-500/10', 'text-rose-100', 'border-emerald-500/20', 'bg-emerald-500/10', 'text-emerald-100');
-        if (type === 'success') {
-          elements.alertContainer.classList.add('border-emerald-500/20', 'bg-emerald-500/10', 'text-emerald-100');
-        } else {
-          elements.alertContainer.classList.add('border-rose-500/20', 'bg-rose-500/10', 'text-rose-100');
-        }
-        elements.alertContainer.innerText = message;
-      }
+      function parseJwt(t){ try{ const p=JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))); return p;}catch{return{}} }
+      function currentUser(){ const t=localStorage.getItem('token'); if(!t) return null; const p=parseJwt(t); return { id:p.sub||p.nameid, username:p.unique_name||p.name||p.preferred_username||'User', role:p.role||p['http://schemas.microsoft.com/ws/2008/06/identity/claims/role']||'Candidate' }; }
 
-      function clearAlert() {
-        elements.alertContainer.classList.add('hidden');
-      }
+      async function render(route){
+        const view=document.getElementById('view'); clearAlert();
+        const user=currentUser(); document.getElementById('navUser').textContent = user?`${user.username} • ${user.role}`:'Guest';
+        document.getElementById('navLogin').style.display = user? 'none':'inline-block';
+        document.getElementById('navRegister').style.display = user? 'none':'inline-block';
+        document.getElementById('navLogout').style.display = user? 'inline-block':'none';
 
-      function parseJwt(token) {
-        try {
-          const parts = token.split('.');
-          const payload = JSON.parse(atob(parts[1].replace(/-/g, '+').replace(/_/g, '/')));
-          return payload;
-        } catch {
-          return {};
-        }
-      }
-
-      function getUser() {
-        const token = localStorage.getItem('token');
-        if (!token) return null;
-        const payload = parseJwt(token);
-        const role = payload.role || payload['http://schemas.microsoft.com/ws/2008/06/identity/claims/role'];
-        return {
-          id: payload.sub || payload.nameid,
-          username: payload.unique_name || payload.name || payload.preferred_username || 'User',
-          role: role || 'Candidate'
-        };
-      }
-
-      async function updateApiStatus() {
-        try {
-          await fetch(`${API_BASE}/jobs`, { method: 'GET' });
-          elements.apiStatus.textContent = 'Online';
-          elements.apiStatus.classList.remove('text-rose-400');
-          elements.apiStatus.classList.add('text-emerald-400');
-        } catch {
-          elements.apiStatus.textContent = 'Unavailable';
-          elements.apiStatus.classList.remove('text-emerald-400');
-          elements.apiStatus.classList.add('text-rose-400');
-        }
-      }
-
-      function setSection(section) {
-        state.activeSection = section;
-        elements.jobsSection.classList.toggle('hidden', section !== 'jobs');
-        elements.dashboardSection.classList.toggle('hidden', section !== 'dashboard');
-      }
-
-      async function loadJobs() {
-        try {
-          const query = new URLSearchParams();
-          const search = elements.searchInput.value.trim();
-          const location = elements.locationInput.value.trim();
-          if (search) query.set('search', search);
-          if (location) query.set('location', location);
-          const payload = await apiRequest(`/jobs?${query.toString()}`, { method: 'GET', headers: { 'Content-Type': 'application/json' } });
-          state.jobs = payload.items || payload;
-          elements.jobCount.textContent = `${state.jobs.length} jobs`;
-          renderJobs();
-        } catch (err) {
-          showAlert(err.message || 'Unable to load jobs');
-        }
-      }
-
-      function renderJobs() {
-        elements.jobsGrid.innerHTML = state.jobs.length ? state.jobs.map(job => {
-          const status = job.status || 'Open';
-          return `
-            <article class="rounded-[2rem] border border-slate-800/70 bg-slate-900/70 p-6 shadow-xl">
-              <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                <div>
-                  <p class="text-sm uppercase tracking-[0.35em] text-sky-300/80">${status}</p>
-                  <h3 class="mt-3 text-2xl font-semibold text-white">${job.title || job.Title || 'Job opening'}</h3>
-                  <p class="mt-2 text-slate-400">${job.description || job.Description || 'No description provided.'}</p>
-                </div>
-                <div class="space-y-2 text-right">
-                  <p class="text-sm text-slate-400">Location</p>
-                  <p class="text-lg font-semibold text-white">${job.location || job.Location || 'Remote'}</p>
-                </div>
-              </div>
-              <div class="mt-6 flex flex-wrap items-center gap-3">
-                <span class="rounded-full bg-slate-800 px-4 py-2 text-sm text-slate-300">Posted by ${job.recruiterId || job.RecruiterId || 'recruiter'}</span>
-                ${state.user && state.user.role === 'Candidate' ? `<button data-job="${job.jobId || job.JobId}" class="applyButton rounded-full bg-gradient-to-r from-sky-500 to-indigo-500 px-4 py-2 text-sm font-semibold text-white transition hover:brightness-110">Apply now</button>` : ''}
-              </div>
-            </article>
-          `;
-        }).join('') : '<div class="rounded-[2rem] border border-slate-800/70 bg-slate-900/70 p-8 text-center text-slate-400">No jobs found. Use the search filters or create a new job from the dashboard.</div>';
-
-        document.querySelectorAll('.applyButton').forEach(button => {
-          button.addEventListener('click', async event => {
-            const jobId = event.currentTarget.getAttribute('data-job');
-            await applyToJob(jobId);
+        if(route===''||route==='/'||route==='/home'){
+          const tpl=document.getElementById('tpl-home').content.cloneNode(true);
+          view.innerHTML=''; view.appendChild(tpl);
+          document.getElementById('apiStatusSmall').textContent='Checking...'; updateApiStatusSmall(); loadAndRenderJobs('#homeJobs');
+        } else if(route==='/jobs'){
+          const tpl=document.getElementById('tpl-jobs').content.cloneNode(true);
+          view.innerHTML=''; view.appendChild(tpl); loadAndRenderJobs('#jobsList', '#jobsBadge');
+        } else if(route==='/login'){
+          const tpl=document.getElementById('tpl-login').content.cloneNode(true);
+          view.innerHTML=''; view.appendChild(tpl);
+          document.getElementById('f_login_submit').addEventListener('click', async ()=>{
+            try{ const u=document.getElementById('f_login_username').value.trim(); const p=document.getElementById('f_login_password').value.trim(); if(!u||!p) throw new Error('Provide credentials'); const r=await apiRequest('/auth/login',{method:'POST', body:JSON.stringify({username:u,password:p})}); localStorage.setItem('token', r.token); showToast('Logged in', true); navigate('/'); }
+            catch(e){ showToast(e.message,false); }
           });
-        });
-      }
-
-      async function login() {
-        clearAlert();
-        try {
-          const username = document.getElementById('loginUsername').value.trim();
-          const password = document.getElementById('loginPassword').value.trim();
-          if (!username || !password) throw new Error('Please enter both username and password.');
-          const result = await apiRequest('/auth/login', {
-            method: 'POST',
-            body: JSON.stringify({ username, password })
+        } else if(route==='/register'){
+          const tpl=document.getElementById('tpl-register').content.cloneNode(true);
+          view.innerHTML=''; view.appendChild(tpl);
+          document.getElementById('f_reg_submit').addEventListener('click', async ()=>{
+            try{ const body={ username:document.getElementById('f_reg_username').value.trim(), email:document.getElementById('f_reg_email').value.trim(), password:document.getElementById('f_reg_password').value.trim(), firstName:document.getElementById('f_reg_first').value.trim(), lastName:document.getElementById('f_reg_last').value.trim(), role:document.getElementById('f_reg_role').value.trim() };
+              if(!body.username||!body.email||!body.password||!body.firstName||!body.lastName) throw new Error('Complete all fields'); await apiRequest('/auth/register',{method:'POST', body:JSON.stringify(body)}); showToast('Registered - please login', true); navigate('/login'); }
+            catch(e){ showToast(e.message,false); }
           });
-          localStorage.setItem('token', result.token);
-          state.user = getUser();
-          refreshUi();
-          showAlert('Login successful.', 'success');
-          await loadJobs();
-        } catch (err) {
-          showAlert(err.message || 'Login failed.');
-        }
+        } else if(route==='/dashboard'){
+          if(!user){ navigate('/login'); return; }
+          if(user.role==='Candidate'){ const tpl=document.getElementById('tpl-dashboard-candidate').content.cloneNode(true); view.innerHTML=''; view.appendChild(tpl);
+            document.getElementById('f_resume_upload').addEventListener('click', async ()=>{ try{ const input=document.getElementById('f_resume_file'); if(!input.files.length) throw new Error('Select file'); const fd=new FormData(); fd.append('file', input.files[0]); const res=await fetch(BASE+'/uploads/resume',{method:'POST', headers:{ Authorization: localStorage.getItem('token')?`Bearer ${localStorage.getItem('token')}`:'' }, body:fd}); if(!res.ok) throw new Error(await res.text()); const payload=await res.json(); document.getElementById('f_resume_path').textContent = payload.path; showToast('Uploaded', true); }catch(e){ showToast(e.message,false);} }); }
+          else if(user.role==='Recruiter' || user.role==='SuperAdmin'){ const tpl=document.getElementById('tpl-dashboard-recruiter').content.cloneNode(true); view.innerHTML=''; view.appendChild(tpl);
+            document.getElementById('f_job_post').addEventListener('click', async ()=>{ try{ const title=document.getElementById('f_job_title').value.trim(); const loc=document.getElementById('f_job_location').value.trim(); const desc=document.getElementById('f_job_desc').value.trim(); if(!title||!loc||!desc) throw new Error('Fill job fields'); const jobId = crypto.randomUUID?crypto.randomUUID():`id-${Date.now()}`; await apiRequest('/jobs',{method:'POST', body:JSON.stringify({ jobId, recruiterId:user.id, title, description:desc, status:'Open', location:loc })}); showToast('Job posted', true); navigate('/jobs'); }catch(e){ showToast(e.message,false);} }); }
+          else { const tpl=document.getElementById('tpl-dashboard-admin').content.cloneNode(true); view.innerHTML=''; view.appendChild(tpl); }
+        } else { view.innerHTML='<div class="p-6 text-slate-300">Page not found</div>'; }
       }
 
-      async function register() {
-        clearAlert();
-        try {
-          const body = {
-            username: document.getElementById('registerUsername').value.trim(),
-            email: document.getElementById('registerEmail').value.trim(),
-            password: document.getElementById('registerPassword').value.trim(),
-            firstName: document.getElementById('registerFirstName').value.trim(),
-            lastName: document.getElementById('registerLastName').value.trim(),
-            role: document.getElementById('registerRole').value.trim()
-          };
-          if (!body.username || !body.email || !body.password || !body.firstName || !body.lastName) {
-            throw new Error('Please complete all registration fields.');
-          }
-          await apiRequest('/auth/register', {
-            method: 'POST',
-            body: JSON.stringify(body)
-          });
-          showAlert('Registration completed. Please log in.', 'success');
-        } catch (err) {
-          showAlert(err.message || 'Registration failed.');
-        }
-      }
+      function navigate(path){ location.hash = '#'+path; }
 
-      async function postJob() {
-        clearAlert();
-        try {
-          if (!state.user) throw new Error('You must be signed in to post a job.');
-          const title = document.getElementById('jobTitle').value.trim();
-          const location = document.getElementById('jobLocation').value.trim();
-          const description = document.getElementById('jobDescription').value.trim();
-          if (!title || !location || !description) throw new Error('Complete all job fields before posting.');
-          const jobId = crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random()*16|0; return (c==='x' ? r : (r&0x3|0x8)).toString(16); });
-          await apiRequest('/jobs', {
-            method: 'POST',
-            body: JSON.stringify({ jobId, recruiterId: state.user.id, title, description, status: 'Open', location })
-          });
-          document.getElementById('jobTitle').value = '';
-          document.getElementById('jobLocation').value = '';
-          document.getElementById('jobDescription').value = '';
-          showAlert('Job posted successfully.', 'success');
-          await loadJobs();
-        } catch (err) {
-          showAlert(err.message || 'Unable to post job.');
-        }
-      }
+      function clearAlert(){ /* placeholder for future */ }
 
-      async function uploadResume() {
-        clearAlert();
-        try {
-          if (!state.user) throw new Error('You must be signed in to upload a resume.');
-          const input = elements.resumeFile;
-          if (!input.files.length) throw new Error('Select a resume file before uploading.');
-          const file = input.files[0];
-          const data = new FormData();
-          data.append('file', file);
-          const response = await fetch(`${API_BASE}/uploads/resume`, {
-            method: 'POST',
-            headers: { Authorization: localStorage.getItem('token') ? `Bearer ${localStorage.getItem('token')}` : '' },
-            body: data
-          });
-          if (!response.ok) {
-            throw new Error(await response.text());
-          }
-          const payload = await response.json();
-          state.resumePath = payload.path;
-          document.getElementById('resumePath').textContent = `Resume available at: ${payload.path}`;
-          showAlert('Resume uploaded successfully.', 'success');
-        } catch (err) {
-          showAlert(err.message || 'Resume upload failed.');
-        }
-      }
+      async function updateApiStatusSmall(){ try{ await fetch(BASE+'/jobs'); document.getElementById('apiStatusSmall').textContent='Online'; }catch(e){ document.getElementById('apiStatusSmall').textContent='Unavailable'; } }
 
-      async function applyToJob(jobId) {
-        clearAlert();
-        try {
-          if (!state.user) throw new Error('You must be signed in as a candidate to apply.');
-          if (state.user.role !== 'Candidate') throw new Error('Only candidates can apply for jobs.');
-          const application = {
-            applicationId: crypto.randomUUID ? crypto.randomUUID() : `app-${Date.now()}`,
-            jobId,
-            candidateId: state.user.id,
-            status: 'Applied',
-            resumePath: state.resumePath || ''
-          };
-          await apiRequest('/applications', { method: 'POST', body: JSON.stringify(application) });
-          showAlert('Your application was submitted successfully.', 'success');
-        } catch (err) {
-          showAlert(err.message || 'Unable to submit application.');
-        }
-      }
+      async function loadAndRenderJobs(containerSelector, badgeSelector){ try{ const cont=document.querySelector(containerSelector); const payload = await apiRequest('/jobs'); const items = payload.items||payload; if(badgeSelector) document.querySelector(badgeSelector).textContent = `${items.length} jobs`; cont.innerHTML = items.length? items.map(j=>`<div class="p-4 rounded-lg bg-slate-900 border border-slate-800"><h4 class="font-semibold">${j.title||j.Title}</h4><p class="text-slate-400">${j.description||j.Description||''}</p><div class="mt-2 text-sm text-slate-300">${j.location||j.Location||'Remote'}</div></div>`).join('') : '<div class="text-slate-400 p-4">No jobs</div>';}catch(e){ cont.innerHTML='<div class="text-rose-400 p-4">Unable to load jobs</div>'; } }
 
-      function refreshUi() {
-        state.user = getUser();
-        const signedIn = Boolean(state.user);
-        elements.authPanel.classList.toggle('hidden', signedIn);
-        elements.logoutButton.classList.toggle('hidden', !signedIn);
-        elements.userBadge.textContent = signedIn ? `${state.user.username} • ${state.user.role}` : 'Guest user';
-        elements.dashboardSection.classList.toggle('hidden', !signedIn);
-      }
+      // routing
+      window.addEventListener('hashchange', ()=>render(location.hash.replace('#','')||'/'));
+      document.getElementById('navLogout').addEventListener('click', ()=>{ localStorage.removeItem('token'); showToast('Logged out', true); render('/'); });
 
-      function logout() {
-        localStorage.removeItem('token');
-        state.user = null;
-        refreshUi();
-        showAlert('You have been logged out.', 'success');
-      }
-
-      function bindEvents() {
-        elements.loginButton.addEventListener('click', login);
-        elements.registerButton.addEventListener('click', register);
-        elements.postJobButton.addEventListener('click', postJob);
-        elements.uploadResumeButton.addEventListener('click', uploadResume);
-        elements.searchButton.addEventListener('click', async () => { clearAlert(); await loadJobs(); });
-        elements.showJobsButton.addEventListener('click', () => setSection('jobs'));
-        elements.showDashboardButton.addEventListener('click', () => setSection('dashboard'));
-        elements.logoutButton.addEventListener('click', logout);
-      }
-
-      async function init() {
-        bindEvents();
-        refreshUi();
-        await updateApiStatus();
-        await loadJobs();
-        setSection('jobs');
-      }
-
-      init();
+      // initial
+      (function(){ if(!location.hash) location.hash='#/'; render(location.hash.replace('#','')||'/'); })();
     </script>
   </body>
 </html>
