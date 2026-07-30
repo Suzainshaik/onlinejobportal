@@ -1,9 +1,9 @@
 using MediatR;
 using System;
 using System.Collections.Generic;
-using RecruitmentPortal.API.Profiles;
+using RecruitmentPortal.Domain.Entities;
 
 namespace RecruitmentPortal.API.CQRS.Notifications
 {
-    public record GetNotificationsQuery(Guid UserId) : IRequest<IEnumerable<RecruitmentPortal.API.Profiles.UserDto>>;
+    public record GetNotificationsQuery(Guid UserId) : IRequest<IEnumerable<Notification>>;
 }

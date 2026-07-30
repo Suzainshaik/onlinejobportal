@@ -1,6 +1,7 @@
 using MediatR;
 using System.Collections.Generic;
 using RecruitmentPortal.API.Profiles;
+using RecruitmentPortal.API.Models;
 
 namespace RecruitmentPortal.API.CQRS.Jobs
 {

@@ -16,7 +16,7 @@ docker-compose up -d sqlserver
 
 2. Update connection string in `dotnetapp/RecruitmentPortal.API/appsettings.json` if needed.
 
-3. Run the API:
+3. Run the API (will listen on port 8080):
 
 ```bash
 cd dotnetapp/RecruitmentPortal.API
@@ -26,8 +26,9 @@ dotnet run
 
 4. Frontend (skeleton):
 
+npm start   # starts simple static server on port 8081
 ```bash
-cd angularapp
+cd angularapp/frontend
 npm install
 npm start
 ```
@@ -56,3 +57,4 @@ dotnet ef database update -s ../RecruitmentPortal.API
 ```
 
 When running the API, the seeder will call `Database.Migrate()` and then seed default users if needed.
+After running docker-compose the API will be available at http://localhost:8080 and the frontend at http://localhost:8081

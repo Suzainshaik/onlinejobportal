@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 using RecruitmentPortal.Domain.Entities;
 using RecruitmentPortal.Domain.Enums;
 using RecruitmentPortal.API.Services;
+using RecruitmentPortal.Persistence.Interfaces;
 
 namespace RecruitmentPortal.API.Controllers
 {

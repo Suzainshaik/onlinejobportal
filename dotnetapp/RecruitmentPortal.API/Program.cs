@@ -7,9 +7,13 @@ using RecruitmentPortal.API.Middleware;
 using AutoMapper;
 using FluentValidation.AspNetCore;
 using MediatR;
+using Serilog;
 
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Bind to port 8080 for local development
+builder.WebHost.UseUrls("http://0.0.0.0:8080");
 
 // Serilog
 builder.Host.UseSerilog((ctx, lc) => lc.WriteTo.Console());

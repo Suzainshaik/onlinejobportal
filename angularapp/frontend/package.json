@@ -3,7 +3,7 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
-    "start": "http-server ./ -p 4200 -c-1",
+    "start": "http-server ./ -p 8081 -c-1",
     "build": "echo \"Build placeholder\""
   },
   "dependencies": {
