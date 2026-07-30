@@ -28,6 +28,9 @@ namespace RecruitmentPortal.API.Controllers
         [HttpPost("register")]
         public async Task<IActionResult> Register([FromBody] RegisterRequest model)
         {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
             if (await _db.Users.AnyAsync(u => u.Username == model.Username || u.Email == model.Email))
                 return BadRequest("User already exists");
 
@@ -45,7 +48,15 @@ namespace RecruitmentPortal.API.Controllers
             };
 
             _db.Users.Add(user);
-            await _db.SaveChangesAsync();
+            try
+            {
+                await _db.SaveChangesAsync();
+            }
+            catch (DbUpdateException ex)
+            {
+                var inner = ex.InnerException?.Message ?? ex.Message;
+                return BadRequest(new { error = "Database save failed", details = inner });
+            }
 
             return Ok(new { message = "User registered" });
         }

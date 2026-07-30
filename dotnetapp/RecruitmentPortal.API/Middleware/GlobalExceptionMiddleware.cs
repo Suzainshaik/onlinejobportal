@@ -24,7 +24,12 @@ namespace RecruitmentPortal.API.Middleware
         private static Task HandleExceptionAsync(HttpContext context, Exception exception)
         {
             var code = HttpStatusCode.InternalServerError;
-            var result = JsonSerializer.Serialize(new { error = exception.Message });
+            var details = exception.InnerException?.Message;
+            var result = JsonSerializer.Serialize(new
+            {
+                error = exception.Message,
+                details = details
+            });
             context.Response.ContentType = "application/json";
             context.Response.StatusCode = (int)code;
             return context.Response.WriteAsync(result);
