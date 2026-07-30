@@ -14,9 +14,8 @@ namespace RecruitmentPortal.API.Validators
             RuleFor(x => x.FirstName).NotEmpty();
             RuleFor(x => x.LastName).NotEmpty();
             RuleFor(x => x.Role)
-                .NotEmpty()
-                .Must(role => role == Roles.Candidate || role == Roles.Recruiter || role == Roles.SuperAdmin)
-                .WithMessage("Role must be Candidate, Recruiter, or SuperAdmin.");
+                .Must(role => string.IsNullOrWhiteSpace(role) || role == Roles.Candidate || role == Roles.Recruiter || role == Roles.SuperAdmin)
+                .WithMessage("Role must be Candidate, Recruiter, or SuperAdmin when provided.");
         }
     }
 

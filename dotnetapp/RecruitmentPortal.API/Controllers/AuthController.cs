@@ -135,7 +135,7 @@ namespace RecruitmentPortal.API.Controllers
         }
     }
 
-    public record RegisterRequest(string Username, string Email, string Password, string FirstName, string LastName, string Role);
+    public record RegisterRequest(string Username, string Email, string Password, string FirstName, string LastName, string? Role);
     public record LoginRequest(string Username, string Password);
     public record RefreshRequest(string RefreshToken);
 }
