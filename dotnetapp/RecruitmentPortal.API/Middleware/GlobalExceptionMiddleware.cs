@@ -28,7 +28,8 @@ namespace RecruitmentPortal.API.Middleware
             var result = JsonSerializer.Serialize(new
             {
                 error = exception.Message,
-                details = details
+                details = details,
+                stackTrace = exception.ToString()
             });
             context.Response.ContentType = "application/json";
             context.Response.StatusCode = (int)code;
