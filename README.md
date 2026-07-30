@@ -8,15 +8,9 @@ Database: SQL Server (LocalDB / container)
 
 Quick start (development):
 
-1. Start SQL Server via Docker Compose:
+1. Ensure a SQL Server instance is available and update the connection string in `dotnetapp/RecruitmentPortal.API/appsettings.json`.
 
-```bash
-docker-compose up -d sqlserver
-```
-
-2. Update connection string in `dotnetapp/RecruitmentPortal.API/appsettings.json` if needed.
-
-3. Run the API (will listen on port 8080):
+2. Run the API (will listen on port 8080):
 
 ```bash
 cd dotnetapp/RecruitmentPortal.API
@@ -24,16 +18,14 @@ dotnet restore
 dotnet run
 ```
 
-4. Frontend (skeleton):
+3. Frontend (skeleton):
 
-npm start   # starts simple static server on port 8081
 ```bash
 cd angularapp/frontend
 npm install
-npm start
+npm start   # starts simple static server on port 8081
 ```
 
-Default seeded users will be added via migrations/seeders (to implement). See projects for structure.
 Default seeded users will be added via the seeder which runs on startup.
 
 Migrations
@@ -43,18 +35,11 @@ Migrations
 dotnet tool install --global dotnet-ef
 ```
 
-2. From the repository root, create the initial migration (Persistence project contains the DbContext):
+2. From the Persistence project, apply migrations (or let the API apply them on startup):
 
 ```bash
-cd src/RecruitmentPortal.Persistence
-dotnet ef migrations add InitialCreate -s ../RecruitmentPortal.API -o Migrations
-```
-
-3. Apply migrations (or let the API apply them on startup):
-
-```bash
+cd dotnetapp/RecruitmentPortal.Persistence
 dotnet ef database update -s ../RecruitmentPortal.API
 ```
 
 When running the API, the seeder will call `Database.Migrate()` and then seed default users if needed.
-After running docker-compose the API will be available at http://localhost:8080 and the frontend at http://localhost:8081
