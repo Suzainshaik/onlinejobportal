@@ -29,5 +29,8 @@
       }
     }
   },
-  "defaultProject": "recruitment-portal-frontend"
+  "defaultProject": "recruitment-portal-frontend",
+  "cli": {
+    "analytics": false
+  }
 }
