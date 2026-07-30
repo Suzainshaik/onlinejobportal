@@ -93,6 +93,13 @@ app.UseCors();
 app.UseAuthentication();
 app.UseAuthorization();
 
+// Serve static files (for resume downloads)
+app.UseStaticFiles();
+
+// Ensure upload folder exists
+var uploadPath = Path.Combine(app.Environment.ContentRootPath, "wwwroot", "uploads", "resumes");
+if (!Directory.Exists(uploadPath)) Directory.CreateDirectory(uploadPath);
+
 app.MapControllers();
 
 app.Run();

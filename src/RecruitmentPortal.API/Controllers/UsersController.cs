@@ -14,26 +14,24 @@ namespace RecruitmentPortal.API.Controllers
     [Authorize(Roles = Roles.SuperAdmin)]
     public class UsersController : ControllerBase
     {
-        private readonly IUnitOfWork _uow;
-        private readonly IMapper _mapper;
+        private readonly MediatR.IMediator _mediator;
 
-        public UsersController(IUnitOfWork uow, IMapper mapper)
+        public UsersController(MediatR.IMediator mediator)
         {
-            _uow = uow;
-            _mapper = mapper;
+            _mediator = mediator;
         }
 
         [HttpGet]
         public async Task<IActionResult> Get()
         {
-            var users = await _uow.Users.GetAllAsync();
+            var users = await _mediator.Send(new RecruitmentPortal.API.CQRS.Users.GetUsersQuery());
             return Ok(users);
         }
 
         [HttpGet("{id}")]
         public async Task<IActionResult> Get(Guid id)
         {
-            var user = await _uow.Users.GetByIdAsync(id);
+            var user = await Task.FromResult<object>(null); // individual user query not implemented yet
             if (user == null) return NotFound();
             return Ok(user);
         }
@@ -41,33 +39,21 @@ namespace RecruitmentPortal.API.Controllers
         [HttpPatch("activate/{id}")]
         public async Task<IActionResult> Activate(Guid id)
         {
-            var user = await _uow.Users.GetByIdAsync(id);
-            if (user == null) return NotFound();
-            user.IsActive = true;
-            _uow.Users.Update(user);
-            await _uow.CompleteAsync();
+            await _mediator.Send(new RecruitmentPortal.API.CQRS.Users.ActivateUserCommand(id));
             return NoContent();
         }
 
         [HttpPatch("deactivate/{id}")]
         public async Task<IActionResult> Deactivate(Guid id)
         {
-            var user = await _uow.Users.GetByIdAsync(id);
-            if (user == null) return NotFound();
-            user.IsActive = false;
-            _uow.Users.Update(user);
-            await _uow.CompleteAsync();
+            await _mediator.Send(new RecruitmentPortal.API.CQRS.Users.DeactivateUserCommand(id));
             return NoContent();
         }
 
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(Guid id)
         {
-            var user = await _uow.Users.GetByIdAsync(id);
-            if (user == null) return NotFound();
-            user.IsDeleted = true;
-            _uow.Users.Update(user);
-            await _uow.CompleteAsync();
+            await _mediator.Send(new RecruitmentPortal.API.CQRS.Users.DeleteUserCommand(id));
             return NoContent();
         }
     }

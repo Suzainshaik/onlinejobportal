@@ -9,6 +9,7 @@ namespace RecruitmentPortal.API.Profiles
         {
             CreateMap<User, UserDto>();
             CreateMap<Job, JobDto>();
+            CreateMap<JobDto, Job>();
             CreateMap<Domain.Entities.Application, ApplicationDto>();
         }
     }

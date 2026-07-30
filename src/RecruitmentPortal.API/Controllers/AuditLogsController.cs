@@ -10,13 +10,13 @@ namespace RecruitmentPortal.API.Controllers
     [Authorize(Roles = "SuperAdmin")]
     public class AuditLogsController : ControllerBase
     {
-        private readonly IUnitOfWork _uow;
-        public AuditLogsController(IUnitOfWork uow) => _uow = uow;
+        private readonly MediatR.IMediator _mediator;
+        public AuditLogsController(MediatR.IMediator mediator) => _mediator = mediator;
 
         [HttpGet]
         public async Task<IActionResult> Get()
         {
-            var logs = await _uow.AuditLogs.GetAllAsync();
+            var logs = await _mediator.Send(new RecruitmentPortal.API.CQRS.Audit.GetAuditLogsQuery());
             return Ok(logs);
         }
     }

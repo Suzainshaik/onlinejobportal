@@ -13,8 +13,13 @@ namespace RecruitmentPortal.API.Controllers
     public class InterviewsController : ControllerBase
     {
         private readonly MediatR.IMediator _mediator;
+        private readonly IUnitOfWork _uow;
 
-        public InterviewsController(MediatR.IMediator mediator) => _mediator = mediator;
+        public InterviewsController(MediatR.IMediator mediator, IUnitOfWork uow)
+        {
+            _mediator = mediator;
+            _uow = uow;
+        }
 
         [Authorize(Roles = Roles.Recruiter + "," + Roles.SuperAdmin)]
         [HttpPost]
@@ -28,7 +33,8 @@ namespace RecruitmentPortal.API.Controllers
         [HttpGet("{id}")]
         public async Task<IActionResult> Get(Guid id)
         {
-            var interview = await _mediator.Send(new RecruitmentPortal.API.CQRS.Interviews.ScheduleInterviewCommand(null, DateTime.MinValue, null, null));
+            var interview = await _uow.Interviews.GetByIdAsync(id);
+            if (interview == null) return NotFound();
             return Ok(interview);
         }
     }

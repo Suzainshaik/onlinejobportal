@@ -22,10 +22,10 @@ namespace RecruitmentPortal.API.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Get()
+        public async Task<IActionResult> Get([FromQuery] int page = 1, [FromQuery] int pageSize = 10, [FromQuery] string search = null, [FromQuery] string status = null, [FromQuery] string location = null)
         {
-            var jobs = await _uow.Jobs.GetAllAsync();
-            return Ok(jobs);
+            var result = await _mediator.Send(new RecruitmentPortal.API.CQRS.Jobs.GetJobsQuery(page, pageSize, search, status, location));
+            return Ok(result);
         }
 
         [HttpGet("{id}")]
@@ -43,6 +43,19 @@ namespace RecruitmentPortal.API.Controllers
             var dto = new RecruitmentPortal.API.Profiles.JobDto(model.JobId, model.RecruiterId, model.Title, model.Description, model.Status);
             var created = await _mediator.Send(new RecruitmentPortal.API.CQRS.Jobs.CreateJobCommand(dto));
             return CreatedAtAction(nameof(Get), new { id = created.JobId }, created);
+        }
+
+        [Authorize(Roles = Roles.Recruiter + "," + Roles.SuperAdmin)]
+        [HttpPut("{id}")]
+        public async Task<IActionResult> Update(Guid id, [FromBody] Job model)
+        {
+            var existing = await _uow.Jobs.GetByIdAsync(id);
+            if (existing == null) return NotFound();
+
+            var dto = new RecruitmentPortal.API.Profiles.JobDto(id, model.RecruiterId, model.Title, model.Description, model.Status);
+            var updated = await _mediator.Send(new RecruitmentPortal.API.CQRS.Jobs.UpdateJobCommand(dto));
+            if (updated == null) return NotFound();
+            return Ok(updated);
         }
 
         [Authorize(Roles = Roles.Recruiter + "," + Roles.SuperAdmin)]

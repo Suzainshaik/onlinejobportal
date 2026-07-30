@@ -13,25 +13,18 @@ namespace RecruitmentPortal.API.Controllers
     public class DashboardController : ControllerBase
     {
         private readonly IUnitOfWork _uow;
-        public DashboardController(IUnitOfWork uow) => _uow = uow;
+        private readonly MediatR.IMediator _mediator;
+        public DashboardController(IUnitOfWork uow, MediatR.IMediator mediator)
+        {
+            _uow = uow;
+            _mediator = mediator;
+        }
 
         [Authorize(Roles = Roles.SuperAdmin)]
         [HttpGet("admin")]
         public async Task<IActionResult> Admin()
         {
-            var users = await _uow.Users.GetAllAsync();
-            var jobs = await _uow.Jobs.GetAllAsync();
-            var applications = await _uow.Applications.GetAllAsync();
-
-            var result = new
-            {
-                TotalUsers = users.Count(),
-                TotalRecruiters = users.Count(u => u.Role == Roles.Recruiter),
-                TotalCandidates = users.Count(u => u.Role == Roles.Candidate),
-                ActiveJobs = jobs.Count(j => j.Status == JobStatus.Open),
-                ClosedJobs = jobs.Count(j => j.Status == JobStatus.Closed),
-                TotalApplications = applications.Count()
-            };
+            var result = await _mediator.Send(new RecruitmentPortal.API.CQRS.Dashboard.GetAdminDashboardQuery());
             return Ok(result);
         }
 
