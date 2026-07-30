@@ -2,6 +2,7 @@ using System;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
+using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -88,6 +89,10 @@ namespace RecruitmentPortal.API.Controllers
 
             if (!BCrypt.Net.BCrypt.Verify(model.Password, user.PasswordHash)) return Unauthorized("Invalid credentials");
 
+            var pendingRecruiter = await _db.RecruiterProfiles.AnyAsync(r => r.UserId == user.UserId && r.ApprovalStatus == RecruiterApprovalStatus.Pending);
+            if (pendingRecruiter)
+                return Unauthorized("Recruiter registration pending admin approval.");
+
             var token = GenerateJwtToken(user);
 
             // Create refresh token
@@ -138,6 +143,7 @@ namespace RecruitmentPortal.API.Controllers
             var claims = new[]
             {
                 new Claim(JwtRegisteredClaimNames.Sub, user.UserId.ToString()),
+                new Claim(ClaimTypes.NameIdentifier, user.UserId.ToString()),
                 new Claim(ClaimTypes.Name, user.Username),
                 new Claim(ClaimTypes.Role, user.Role ?? "Candidate")
             };

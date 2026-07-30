@@ -50,12 +50,21 @@ export class AuthService {
   }
 
   getRole(): string | null {
+    const payload = this.getTokenPayload();
+    return payload?.['http://schemas.microsoft.com/ws/2008/06/identity/claims/role'] || payload?.['role'] || null;
+  }
+
+  getUserId(): string | null {
+    const payload = this.getTokenPayload();
+    return payload?.['http://schemas.microsoft.com/ws/2008/06/identity/claims/nameidentifier'] || payload?.['nameid'] || payload?.['sub'] || null;
+  }
+
+  private getTokenPayload(): any {
     const token = this.getToken();
     if (!token) return null;
 
     try {
-      const payload = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
-      return payload['http://schemas.microsoft.com/ws/2008/06/identity/claims/role'] || payload['role'] || null;
+      return JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
     } catch {
       return null;
     }
