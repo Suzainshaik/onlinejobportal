@@ -1,13 +1,13 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { AuthService } from './services/auth.service';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, HttpClientModule, FormsModule],
+  imports: [CommonModule, FormsModule],
   template: `
     <section class="mx-auto max-w-md animate-slide-up rounded-[1.75rem] border border-slate-800/75 bg-slate-900/90 p-8 shadow-2xl shadow-slate-950/40 backdrop-blur-xl">
       <div class="mb-6">
@@ -27,6 +27,6 @@ import { FormsModule } from '@angular/forms';
 })
 export class LoginComponent{
   username=''; password='';
-  constructor(private http: HttpClient, private router: Router){ }
-  submit(){ this.http.post('/api/auth/login',{ username:this.username, password:this.password}).subscribe((r:any)=>{ localStorage.setItem('token', r.token); this.router.navigateByUrl('/'); }, e=> alert(e?.message||'Login failed')); }
+  constructor(private auth: AuthService, private router: Router){ }
+  submit(){ this.auth.login(this.username, this.password).subscribe({ next: () => this.router.navigateByUrl('/'), error: () => alert('Login failed') }); }
 }

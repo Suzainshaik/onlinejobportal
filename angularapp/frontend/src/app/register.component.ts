@@ -1,13 +1,13 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { AuthService } from './services/auth.service';
 
 @Component({
   selector: 'app-register',
   standalone: true,
-  imports: [CommonModule, HttpClientModule, FormsModule],
+  imports: [CommonModule, FormsModule],
   template: `
     <section class="mx-auto max-w-2xl animate-slide-up rounded-[1.75rem] border border-slate-800/75 bg-slate-900/90 p-8 shadow-2xl shadow-slate-950/40 backdrop-blur-xl">
       <div class="mb-6">
@@ -55,6 +55,6 @@ import { FormsModule } from '@angular/forms';
 export class RegisterComponent{
   roles = ['Candidate', 'Recruiter'];
   firstName=''; lastName=''; username=''; email=''; password=''; role='Candidate';
-  constructor(private http: HttpClient, private router: Router){}
-  submit(){ const body={ username:this.username,email:this.email,password:this.password,firstName:this.firstName,lastName:this.lastName,role:this.role}; this.http.post('/api/auth/register', body).subscribe(()=>{ alert('Registered'); this.router.navigateByUrl('/login'); }, e=> alert(e?.error?.details ?? e?.error ?? e?.message || 'Register failed')); }
+  constructor(private auth: AuthService, private router: Router){}
+  submit(){ const body={ username:this.username,email:this.email,password:this.password,firstName:this.firstName,lastName:this.lastName,role:this.role}; this.auth.register(body).subscribe({ next: () => { alert('Registered'); this.router.navigateByUrl('/login'); }, error: e => alert((e?.error?.details ?? e?.error ?? e?.message) || 'Register failed') }); }
 }
