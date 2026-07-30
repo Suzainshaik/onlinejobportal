@@ -1,7 +1,11 @@
 import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-job-create',
+  standalone: true,
+  imports: [CommonModule, FormsModule],
   templateUrl: './job-create.component.html',
   styleUrls: ['./job-create.component.scss']
 })

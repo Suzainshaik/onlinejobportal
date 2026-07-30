@@ -1,7 +1,11 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-job-edit',
+  standalone: true,
+  imports: [CommonModule, FormsModule],
   templateUrl: './job-edit.component.html',
   styleUrls: ['./job-edit.component.scss']
 })
