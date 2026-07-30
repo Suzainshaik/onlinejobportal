@@ -1,5 +1,6 @@
 using FluentValidation;
 using RecruitmentPortal.API.Controllers;
+using RecruitmentPortal.Domain.Enums;
 
 namespace RecruitmentPortal.API.Validators
 {
@@ -10,6 +11,12 @@ namespace RecruitmentPortal.API.Validators
             RuleFor(x => x.Username).NotEmpty().MinimumLength(3);
             RuleFor(x => x.Email).NotEmpty().EmailAddress();
             RuleFor(x => x.Password).NotEmpty().MinimumLength(6);
+            RuleFor(x => x.FirstName).NotEmpty();
+            RuleFor(x => x.LastName).NotEmpty();
+            RuleFor(x => x.Role)
+                .NotEmpty()
+                .Must(role => role == Roles.Candidate || role == Roles.Recruiter || role == Roles.SuperAdmin)
+                .WithMessage("Role must be Candidate, Recruiter, or SuperAdmin.");
         }
     }
 

@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using RecruitmentPortal.Domain.Entities;
+using RecruitmentPortal.Domain.Enums;
 using RecruitmentPortal.Persistence;
 
 namespace RecruitmentPortal.API.Controllers
@@ -38,7 +39,8 @@ namespace RecruitmentPortal.API.Controllers
                 FirstName = model.FirstName,
                 LastName = model.LastName,
                 PasswordHash = BCrypt.Net.BCrypt.HashPassword(model.Password),
-                Role = model.Role,
+                Role = string.IsNullOrWhiteSpace(model.Role) ? Roles.Candidate : model.Role,
+                PhoneNumber = string.Empty,
                 IsActive = true
             };
 
