@@ -1,0 +1,7 @@
+<div class="resume-upload">
+  <h3>Upload Resume</h3>
+  <input type="file" (change)="onFileChange($event)" />
+  <div *ngIf="error" style="color:crimson">{{error}}</div>
+  <button (click)="upload()" [disabled]="!file || error">Upload</button>
+  <div *ngIf="uploadedPath">Uploaded: <a [href]="uploadedPath" target="_blank">{{uploadedPath}}</a></div>
+</div>

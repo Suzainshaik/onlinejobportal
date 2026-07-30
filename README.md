@@ -14,12 +14,12 @@ Quick start (development):
 docker-compose up -d sqlserver
 ```
 
-2. Update connection string in `src/RecruitmentPortal.API/appsettings.json` if needed.
+2. Update connection string in `dotnetapp/RecruitmentPortal.API/appsettings.json` if needed.
 
 3. Run the API:
 
 ```bash
-cd src/RecruitmentPortal.API
+cd dotnetapp/RecruitmentPortal.API
 dotnet restore
 dotnet run
 ```
@@ -27,10 +27,32 @@ dotnet run
 4. Frontend (skeleton):
 
 ```bash
-cd src/frontend
+cd angularapp
 npm install
 npm start
 ```
 
 Default seeded users will be added via migrations/seeders (to implement). See projects for structure.
-dbdcecfcbcff353052063cdbaeceone Repository for Projects Code backup
+Default seeded users will be added via the seeder which runs on startup.
+
+Migrations
+1. Install the EF Core tools if you don't have them:
+
+```bash
+dotnet tool install --global dotnet-ef
+```
+
+2. From the repository root, create the initial migration (Persistence project contains the DbContext):
+
+```bash
+cd src/RecruitmentPortal.Persistence
+dotnet ef migrations add InitialCreate -s ../RecruitmentPortal.API -o Migrations
+```
+
+3. Apply migrations (or let the API apply them on startup):
+
+```bash
+dotnet ef database update -s ../RecruitmentPortal.API
+```
+
+When running the API, the seeder will call `Database.Migrate()` and then seed default users if needed.

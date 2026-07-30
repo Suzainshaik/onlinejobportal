@@ -29,7 +29,8 @@ namespace RecruitmentPortal.API.CQRS.Applications
                 CandidateId = request.Application.CandidateId,
                 AppliedOn = DateTime.UtcNow,
                 Status = request.Application.Status ?? "Pending",
-                ResumeSnapshot = request.Application.ResumeSnapshot
+                ResumeSnapshot = request.Application.ResumeSnapshot,
+                ResumePath = request.Application.ResumePath
             };
 
             await _uow.Applications.AddAsync(model);

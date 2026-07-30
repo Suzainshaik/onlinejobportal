@@ -16,5 +16,5 @@ namespace RecruitmentPortal.API.Profiles
 
     public record UserDto(Guid UserId, string Username, string Email, string Role, bool IsActive);
     public record JobDto(Guid JobId, Guid RecruiterId, string Title, string Description, string Status);
-    public record ApplicationDto(Guid ApplicationId, Guid JobId, Guid CandidateId, string Status);
+    public record ApplicationDto(Guid ApplicationId, Guid JobId, Guid CandidateId, string Status, string ResumePath = null);
 }

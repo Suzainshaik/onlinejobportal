@@ -11,7 +11,7 @@ namespace RecruitmentPortal.Persistence.Data
 
         public async Task SeedAsync()
         {
-            await _db.Database.EnsureCreatedAsync();
+            await _db.Database.MigrateAsync();
 
             if (await _db.Users.AnyAsync()) return;
 

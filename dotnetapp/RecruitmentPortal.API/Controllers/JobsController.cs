@@ -31,9 +31,9 @@ namespace RecruitmentPortal.API.Controllers
         [HttpGet("{id}")]
         public async Task<IActionResult> Get(Guid id)
         {
-            var job = await _uow.Jobs.GetByIdAsync(id);
-            if (job == null) return NotFound();
-            return Ok(job);
+            var dto = await _mediator.Send(new RecruitmentPortal.API.CQRS.Jobs.GetJobByIdQuery(id));
+            if (dto == null) return NotFound();
+            return Ok(dto);
         }
 
         [Authorize(Roles = Roles.Recruiter + "," + Roles.SuperAdmin)]

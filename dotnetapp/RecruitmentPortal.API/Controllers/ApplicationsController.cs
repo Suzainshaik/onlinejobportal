@@ -24,7 +24,7 @@ namespace RecruitmentPortal.API.Controllers
         [HttpPost]
         public async Task<IActionResult> Apply([FromBody] Domain.Entities.Application model)
         {
-            var dto = new RecruitmentPortal.API.Profiles.ApplicationDto(model.ApplicationId, model.JobId, model.CandidateId, model.Status);
+            var dto = new RecruitmentPortal.API.Profiles.ApplicationDto(model.ApplicationId, model.JobId, model.CandidateId, model.Status, model.ResumePath);
             var created = await _mediator.Send(new RecruitmentPortal.API.CQRS.Applications.ApplyJobCommand(dto));
             return CreatedAtAction(nameof(Get), new { id = created.ApplicationId }, created);
         }
