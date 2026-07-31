@@ -25,13 +25,14 @@ namespace RecruitmentPortal.API.CQRS.Applications
                 CandidateId = request.Application.CandidateId,
                 AppliedOn = DateTime.UtcNow,
                 Status = request.Application.Status ?? "Pending",
-                ResumeSnapshot = request.Application.ResumeSnapshot,
-                ResumePath = request.Application.ResumePath
+                ResumeSnapshot = request.Application.ResumeSnapshot ?? string.Empty,
+                ResumePath = request.Application.ResumePath ?? string.Empty,
+                Notes = request.Application.Notes ?? string.Empty
             };
 
             await _uow.Applications.AddAsync(model);
             await _uow.CompleteAsync();
-            return new ApplicationDto(model.ApplicationId, model.JobId, model.CandidateId, model.Status, model.ResumeSnapshot, model.ResumePath);
+            return new ApplicationDto(model.ApplicationId, model.JobId, model.CandidateId, model.Status, model.ResumeSnapshot, model.ResumePath, model.Notes);
         }
     }
 }

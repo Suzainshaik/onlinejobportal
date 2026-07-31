@@ -18,7 +18,7 @@ namespace RecruitmentPortal.API.CQRS.Applications
         {
             var app = await _uow.Applications.GetByIdAsync(request.ApplicationId);
             if (app == null) return null;
-            return new ApplicationDto(app.ApplicationId, app.JobId, app.CandidateId, app.Status, app.ResumeSnapshot, app.ResumePath);
+            return new ApplicationDto(app.ApplicationId, app.JobId, app.CandidateId, app.Status, app.ResumeSnapshot, app.ResumePath, app.Notes);
         }
     }
 }

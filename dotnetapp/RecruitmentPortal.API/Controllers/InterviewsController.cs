@@ -26,7 +26,7 @@ namespace RecruitmentPortal.API.Controllers
         [HttpPost]
         public async Task<IActionResult> Schedule([FromBody] Interview model)
         {
-            var appDto = new RecruitmentPortal.API.Profiles.ApplicationDto(model.ApplicationId, Guid.Empty, Guid.Empty, "", null);
+            var appDto = new RecruitmentPortal.API.Profiles.ApplicationDto(model.ApplicationId, Guid.Empty, Guid.Empty, "", null, null);
             await _mediator.Send(new RecruitmentPortal.API.CQRS.Interviews.ScheduleInterviewCommand(appDto, model.ScheduledDate, model.InterviewType, model.MeetingLink));
             return CreatedAtAction(nameof(Get), new { id = model.InterviewId }, model);
         }

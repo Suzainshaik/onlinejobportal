@@ -23,9 +23,20 @@ namespace RecruitmentPortal.API.Controllers
 
         [Authorize(Roles = Roles.Candidate)]
         [HttpPost]
-        public async Task<IActionResult> Apply([FromBody] ApplicationDto model)
+        public async Task<IActionResult> Apply([FromBody] System.Text.Json.JsonElement model)
         {
-            var dto = new ApplicationDto(model.ApplicationId, model.JobId, model.CandidateId, model.Status, model.ResumeSnapshot, model.ResumePath);
+            Guid? applicationId = null;
+            if (model.TryGetProperty("applicationId", out var appIdProp) && appIdProp.ValueKind == System.Text.Json.JsonValueKind.String && Guid.TryParse(appIdProp.GetString(), out var parsedAppId))
+                applicationId = parsedAppId;
+
+            Guid jobId = model.TryGetProperty("jobId", out var jobProp) && jobProp.ValueKind == System.Text.Json.JsonValueKind.String && Guid.TryParse(jobProp.GetString(), out var parsedJobId) ? parsedJobId : Guid.Empty;
+            Guid candidateId = model.TryGetProperty("candidateId", out var candProp) && candProp.ValueKind == System.Text.Json.JsonValueKind.String && Guid.TryParse(candProp.GetString(), out var parsedCandId) ? parsedCandId : Guid.Empty;
+            string status = model.TryGetProperty("status", out var statusProp) && statusProp.ValueKind == System.Text.Json.JsonValueKind.String ? statusProp.GetString() : "Pending";
+            string? resumeSnapshot = model.TryGetProperty("resumeSnapshot", out var snapProp) && snapProp.ValueKind == System.Text.Json.JsonValueKind.String ? snapProp.GetString() : null;
+            string? resumePath = model.TryGetProperty("resumePath", out var pathProp) && pathProp.ValueKind == System.Text.Json.JsonValueKind.String ? pathProp.GetString() : null;
+            string? notes = model.TryGetProperty("notes", out var notesProp) && notesProp.ValueKind == System.Text.Json.JsonValueKind.String ? notesProp.GetString() : null;
+
+            var dto = new ApplicationDto(applicationId ?? Guid.Empty, jobId, candidateId, status, resumeSnapshot, resumePath, notes);
             var created = await _mediator.Send(new RecruitmentPortal.API.CQRS.Applications.ApplyJobCommand(dto));
             return CreatedAtAction(nameof(Get), new { id = created.ApplicationId }, created);
         }
