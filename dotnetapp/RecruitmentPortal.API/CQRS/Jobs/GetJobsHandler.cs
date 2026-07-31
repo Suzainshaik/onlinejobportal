@@ -41,7 +41,7 @@ namespace RecruitmentPortal.API.CQRS.Jobs
 
             var skip = (request.Page - 1) * request.PageSize;
             var items = all.Skip(skip).Take(request.PageSize).ToList();
-            var dtos = items.Select(j => new JobDto(j.JobId, j.RecruiterId, j.Title, j.Description, j.Status));
+            var dtos = items.Select(j => new JobDto(j.JobId, j.RecruiterId, j.Title, j.Description, j.Status, j.Location, j.EmploymentType));
 
             return new PagedResult<JobDto>
             {

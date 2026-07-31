@@ -22,6 +22,8 @@ namespace RecruitmentPortal.API.CQRS.Jobs
 
             job.Title = request.Job.Title;
             job.Description = request.Job.Description;
+            job.Location = request.Job.Location;
+            job.EmploymentType = request.Job.EmploymentType;
             job.Status = request.Job.Status;
             job.RecruiterId = request.Job.RecruiterId;
 

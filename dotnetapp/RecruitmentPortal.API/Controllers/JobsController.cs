@@ -57,7 +57,7 @@ namespace RecruitmentPortal.API.Controllers
         {
             var userId = GetCurrentUserId();
             var recruiterId = User.IsInRole(Roles.SuperAdmin) && model.RecruiterId != Guid.Empty ? model.RecruiterId : userId;
-            var dto = new RecruitmentPortal.API.Profiles.JobDto(model.JobId, recruiterId, model.Title, model.Description, model.Status);
+            var dto = new RecruitmentPortal.API.Profiles.JobDto(model.JobId, recruiterId, model.Title, model.Description, model.Status, model.Location, model.EmploymentType);
             var created = await _mediator.Send(new RecruitmentPortal.API.CQRS.Jobs.CreateJobCommand(dto));
             return CreatedAtAction(nameof(Get), new { id = created.JobId }, created);
         }
@@ -83,7 +83,7 @@ namespace RecruitmentPortal.API.Controllers
                 return Forbid();
 
             var recruiterId = User.IsInRole(Roles.SuperAdmin) ? model.RecruiterId : existing.RecruiterId;
-            var dto = new RecruitmentPortal.API.Profiles.JobDto(id, recruiterId, model.Title, model.Description, model.Status);
+            var dto = new RecruitmentPortal.API.Profiles.JobDto(id, recruiterId, model.Title, model.Description, model.Status, model.Location, model.EmploymentType);
             var updated = await _mediator.Send(new RecruitmentPortal.API.CQRS.Jobs.UpdateJobCommand(dto));
             if (updated == null) return NotFound();
             return Ok(updated);

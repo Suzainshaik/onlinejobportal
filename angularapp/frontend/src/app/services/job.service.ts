@@ -1,40 +1,37 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
+
+@Injectable({ providedIn: 'root' })
 export class JobService {
+  constructor(private http: HttpClient) {}
+
   list(): Promise<any> {
-    return fetch('/api/jobs').then(r => r.json());
+    return firstValueFrom(this.http.get('/api/jobs'));
   }
 
-  create(job: any, token?: string) {
-    return fetch('/api/jobs', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: token ? `Bearer ${token}` : '' },
-      body: JSON.stringify(job)
-    }).then(r => r.json());
+  create(job: any): Promise<any> {
+    return firstValueFrom(this.http.post('/api/jobs', job));
   }
 
-  update(id: string, job: any, token?: string) {
-    return fetch(`/api/jobs/${id}`, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json', Authorization: token ? `Bearer ${token}` : '' },
-      body: JSON.stringify(job)
-    }).then(r => r.json());
+  update(id: string, job: any): Promise<any> {
+    return firstValueFrom(this.http.put(`/api/jobs/${id}`, job));
   }
 
-  delete(id: string, token?: string) {
-    return fetch(`/api/jobs/${id}`, {
-      method: 'DELETE',
-      headers: { Authorization: token ? `Bearer ${token}` : '' }
-    }).then(r => {
-      if (!r.ok) throw new Error('Delete failed');
-      return r;
-    });
+  delete(id: string): Promise<any> {
+    return firstValueFrom(this.http.delete(`/api/jobs/${id}`));
   }
 
-  get(params?: any) {
+  get(params?: any): Promise<any> {
     const q = new URLSearchParams(params || {}).toString();
-    return fetch('/api/jobs' + (q ? `?${q}` : '')).then(r => r.json());
+    return firstValueFrom(this.http.get('/api/jobs' + (q ? `?${q}` : '')));
   }
 
-  getMine() {
-    return fetch('/api/jobs/mine').then(r => r.json());
+  getById(id: string): Promise<any> {
+    return firstValueFrom(this.http.get(`/api/jobs/${id}`));
+  }
+
+  getMine(): Promise<any> {
+    return firstValueFrom(this.http.get('/api/jobs/mine'));
   }
 }

@@ -1,6 +1,7 @@
 using System;
 using System.Threading.Tasks;
 using RecruitmentPortal.Domain.Entities;
+using RecruitmentPortal.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 
 namespace RecruitmentPortal.Persistence.Data
@@ -42,6 +43,16 @@ namespace RecruitmentPortal.Persistence.Data
                 IsActive = true
             };
 
+            var recruiterProfile = new RecruiterProfile
+            {
+                RecruiterProfileId = Guid.NewGuid(),
+                UserId = recruiter.UserId,
+                CompanyName = "Seeded Recruiter Company",
+                CompanyWebsite = "https://example.com",
+                Designation = "Recruiter",
+                ApprovalStatus = RecruiterApprovalStatus.Approved
+            };
+
             var candidate = new User
             {
                 UserId = Guid.NewGuid(),
@@ -58,6 +69,7 @@ namespace RecruitmentPortal.Persistence.Data
             Console.WriteLine($"Seeding users: admin.PhoneNumber={admin.PhoneNumber}, recruiter.PhoneNumber={recruiter.PhoneNumber}, candidate.PhoneNumber={candidate.PhoneNumber}");
 
             await _db.Users.AddRangeAsync(admin, recruiter, candidate);
+            await _db.RecruiterProfiles.AddAsync(recruiterProfile);
             await _db.SaveChangesAsync();
         }
     }

@@ -94,13 +94,15 @@ namespace RecruitmentPortal.API.Controllers
                 return Unauthorized("Recruiter registration pending admin approval.");
 
             var hasApprovedRecruiterProfile = profiles.Any(r => r.ApprovalStatus == RecruiterApprovalStatus.Approved);
+            var hasAnyRecruiterProfile = profiles.Any();
+
             if (hasApprovedRecruiterProfile && user.Role != Roles.Recruiter)
             {
                 user.Role = Roles.Recruiter;
                 await _db.SaveChangesAsync();
             }
 
-            if (!hasApprovedRecruiterProfile && user.Role == Roles.Recruiter)
+            if (!hasApprovedRecruiterProfile && hasAnyRecruiterProfile && user.Role == Roles.Recruiter)
             {
                 user.Role = Roles.Candidate;
                 await _db.SaveChangesAsync();

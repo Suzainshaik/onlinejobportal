@@ -1,6 +1,32 @@
-<div class="job-edit">
-  <h3>Edit Job</h3>
-  <input [(ngModel)]="title" placeholder="Title" />
-  <textarea [(ngModel)]="description" placeholder="Description"></textarea>
-  <button (click)="save()">Save</button>
+<div class="job-edit space-y-4 rounded-3xl border border-slate-800/70 bg-slate-950/80 p-8">
+  <h1 class="text-2xl font-semibold text-white">Edit job</h1>
+  <label class="block text-sm text-slate-300">
+    Title
+    <input [(ngModel)]="title" class="mt-2 w-full rounded-2xl border border-slate-700 bg-slate-900 px-4 py-3 text-sm text-white outline-none focus:border-sky-400" placeholder="Job title" />
+  </label>
+  <label class="block text-sm text-slate-300">
+    Description
+    <textarea [(ngModel)]="description" class="mt-2 w-full rounded-2xl border border-slate-700 bg-slate-900 px-4 py-3 text-sm text-white outline-none focus:border-sky-400" rows="6" placeholder="Job description"></textarea>
+  </label>
+  <label class="block text-sm text-slate-300">
+    Location
+    <input [(ngModel)]="location" class="mt-2 w-full rounded-2xl border border-slate-700 bg-slate-900 px-4 py-3 text-sm text-white outline-none focus:border-sky-400" placeholder="Location" />
+  </label>
+  <label class="block text-sm text-slate-300">
+    Employment type
+    <select [(ngModel)]="employmentType" class="mt-2 w-full rounded-2xl border border-slate-700 bg-slate-900 px-4 py-3 text-sm text-white outline-none focus:border-sky-400">
+      <option>Full-time</option>
+      <option>Part-time</option>
+      <option>Contract</option>
+      <option>Internship</option>
+    </select>
+  </label>
+  <label class="block text-sm text-slate-300">
+    Status
+    <select [(ngModel)]="status" class="mt-2 w-full rounded-2xl border border-slate-700 bg-slate-900 px-4 py-3 text-sm text-white outline-none focus:border-sky-400">
+      <option>Open</option>
+      <option>Closed</option>
+    </select>
+  </label>
+  <button (click)="save()" class="rounded-full bg-sky-500 px-6 py-3 text-sm font-semibold text-white transition hover:bg-sky-400">Save changes</button>
 </div>

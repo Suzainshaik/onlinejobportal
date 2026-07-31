@@ -26,8 +26,8 @@ namespace RecruitmentPortal.API.CQRS.Jobs
                 Description = request.Job.Description,
                 SkillsRequired = null,
                 ExperienceRequired = null,
-                Location = null,
-                EmploymentType = null,
+                Location = request.Job.Location,
+                EmploymentType = request.Job.EmploymentType,
                 Status = request.Job.Status ?? "Open",
                 CreatedDate = System.DateTime.UtcNow
             };

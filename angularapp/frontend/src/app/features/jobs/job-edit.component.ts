@@ -17,6 +17,7 @@ export class JobEditComponent implements OnInit {
   description = '';
   location = '';
   employmentType = 'Full-time';
+  status = 'Open';
 
   constructor(private route: ActivatedRoute, private jobService: JobService, private router: Router) {}
 
@@ -26,14 +27,14 @@ export class JobEditComponent implements OnInit {
       return;
     }
 
-    this.jobService.get({ page: 1, pageSize: 1000 }).then((result: any) => {
-      const payload = result.items?.find((item: any) => item.jobId === jobId || item.JobId === jobId);
+    this.jobService.getById(jobId).then((payload: any) => {
       if (payload) {
         this.job = payload;
         this.title = payload.title || payload.Title || '';
         this.description = payload.description || payload.Description || '';
         this.location = payload.location || payload.Location || '';
         this.employmentType = payload.employmentType || payload.EmploymentType || 'Full-time';
+        this.status = payload.status || payload.Status || 'Open';
       }
     }).catch(() => {
       alert('Unable to load job details.');
@@ -50,7 +51,7 @@ export class JobEditComponent implements OnInit {
         description: this.description,
         location: this.location,
         employmentType: this.employmentType,
-        status: this.job.status || this.job.Status || 'Open'
+        status: this.status
       });
       this.router.navigateByUrl('/jobs');
     } catch {
