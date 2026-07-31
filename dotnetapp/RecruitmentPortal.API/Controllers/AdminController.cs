@@ -48,11 +48,15 @@ namespace RecruitmentPortal.API.Controllers
         [HttpPost("approve-recruiter/{userId}")]
         public async Task<IActionResult> ApproveRecruiter(Guid userId)
         {
-            var profile = await _db.RecruiterProfiles.FirstOrDefaultAsync(r => r.UserId == userId);
+            var profiles = await _db.RecruiterProfiles.Where(r => r.UserId == userId).ToListAsync();
             var user = await _db.Users.FirstOrDefaultAsync(u => u.UserId == userId);
-            if (profile == null || user == null) return NotFound();
+            if (!profiles.Any() || user == null) return NotFound();
 
-            profile.ApprovalStatus = RecruiterApprovalStatus.Approved;
+            foreach (var profile in profiles)
+            {
+                profile.ApprovalStatus = RecruiterApprovalStatus.Approved;
+            }
+
             user.Role = Roles.Recruiter;
             await _db.SaveChangesAsync();
 
@@ -62,12 +66,15 @@ namespace RecruitmentPortal.API.Controllers
         [HttpPost("reject-recruiter/{userId}")]
         public async Task<IActionResult> RejectRecruiter(Guid userId)
         {
-            var profile = await _db.RecruiterProfiles.FirstOrDefaultAsync(r => r.UserId == userId);
-            if (profile == null) return NotFound();
+            var profiles = await _db.RecruiterProfiles.Where(r => r.UserId == userId).ToListAsync();
+            if (!profiles.Any()) return NotFound();
 
-            profile.ApprovalStatus = RecruiterApprovalStatus.Rejected;
+            foreach (var profile in profiles)
+            {
+                profile.ApprovalStatus = RecruiterApprovalStatus.Rejected;
+            }
+
             await _db.SaveChangesAsync();
-
             return NoContent();
         }
     }

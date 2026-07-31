@@ -89,9 +89,22 @@ namespace RecruitmentPortal.API.Controllers
 
             if (!BCrypt.Net.BCrypt.Verify(model.Password, user.PasswordHash)) return Unauthorized("Invalid credentials");
 
-            var pendingRecruiter = await _db.RecruiterProfiles.AnyAsync(r => r.UserId == user.UserId && r.ApprovalStatus == RecruiterApprovalStatus.Pending);
-            if (pendingRecruiter)
+            var profiles = await _db.RecruiterProfiles.Where(r => r.UserId == user.UserId).ToListAsync();
+            if (profiles.Any(r => r.ApprovalStatus == RecruiterApprovalStatus.Pending))
                 return Unauthorized("Recruiter registration pending admin approval.");
+
+            var hasApprovedRecruiterProfile = profiles.Any(r => r.ApprovalStatus == RecruiterApprovalStatus.Approved);
+            if (hasApprovedRecruiterProfile && user.Role != Roles.Recruiter)
+            {
+                user.Role = Roles.Recruiter;
+                await _db.SaveChangesAsync();
+            }
+
+            if (!hasApprovedRecruiterProfile && user.Role == Roles.Recruiter)
+            {
+                user.Role = Roles.Candidate;
+                await _db.SaveChangesAsync();
+            }
 
             var token = GenerateJwtToken(user);
 
