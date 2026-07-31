@@ -24,11 +24,11 @@ namespace RecruitmentPortal.API.CQRS.Jobs
                 RecruiterId = request.Job.RecruiterId,
                 Title = request.Job.Title,
                 Description = request.Job.Description,
-                SkillsRequired = null,
-                ExperienceRequired = null,
+                SkillsRequired = string.Empty,
+                ExperienceRequired = string.Empty,
                 Location = request.Job.Location,
                 EmploymentType = request.Job.EmploymentType,
-                Status = request.Job.Status ?? "Open",
+                Status = request.Job.Status ?? JobStatus.Open,
                 CreatedDate = System.DateTime.UtcNow
             };
 

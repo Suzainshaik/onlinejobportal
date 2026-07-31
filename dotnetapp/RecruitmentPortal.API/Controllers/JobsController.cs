@@ -4,6 +4,7 @@ using System.Security.Claims;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using RecruitmentPortal.API.Profiles;
 using RecruitmentPortal.Domain.Entities;
 using RecruitmentPortal.Domain.Enums;
 using RecruitmentPortal.Persistence.Interfaces;
@@ -53,11 +54,11 @@ namespace RecruitmentPortal.API.Controllers
 
         [Authorize(Roles = Roles.Recruiter + "," + Roles.SuperAdmin)]
         [HttpPost]
-        public async Task<IActionResult> Create([FromBody] Job model)
+        public async Task<IActionResult> Create([FromBody] JobDto model)
         {
             var userId = GetCurrentUserId();
             var recruiterId = User.IsInRole(Roles.SuperAdmin) && model.RecruiterId != Guid.Empty ? model.RecruiterId : userId;
-            var dto = new RecruitmentPortal.API.Profiles.JobDto(model.JobId, recruiterId, model.Title, model.Description, model.Status, model.Location, model.EmploymentType);
+            var dto = new JobDto(model.JobId, recruiterId, model.Title, model.Description, model.Status ?? JobStatus.Open, model.Location, model.EmploymentType);
             var created = await _mediator.Send(new RecruitmentPortal.API.CQRS.Jobs.CreateJobCommand(dto));
             return CreatedAtAction(nameof(Get), new { id = created.JobId }, created);
         }
@@ -73,7 +74,7 @@ namespace RecruitmentPortal.API.Controllers
 
         [Authorize(Roles = Roles.Recruiter + "," + Roles.SuperAdmin)]
         [HttpPut("{id}")]
-        public async Task<IActionResult> Update(Guid id, [FromBody] Job model)
+        public async Task<IActionResult> Update(Guid id, [FromBody] JobDto model)
         {
             var existing = await _uow.Jobs.GetByIdAsync(id);
             if (existing == null) return NotFound();
@@ -83,7 +84,7 @@ namespace RecruitmentPortal.API.Controllers
                 return Forbid();
 
             var recruiterId = User.IsInRole(Roles.SuperAdmin) ? model.RecruiterId : existing.RecruiterId;
-            var dto = new RecruitmentPortal.API.Profiles.JobDto(id, recruiterId, model.Title, model.Description, model.Status, model.Location, model.EmploymentType);
+            var dto = new JobDto(id, recruiterId, model.Title, model.Description, model.Status ?? existing.Status, model.Location, model.EmploymentType);
             var updated = await _mediator.Send(new RecruitmentPortal.API.CQRS.Jobs.UpdateJobCommand(dto));
             if (updated == null) return NotFound();
             return Ok(updated);
