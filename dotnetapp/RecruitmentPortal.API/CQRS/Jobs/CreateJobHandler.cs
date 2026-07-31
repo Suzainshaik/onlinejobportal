@@ -3,6 +3,7 @@ using System.Threading.Tasks;
 using MediatR;
 using RecruitmentPortal.API.Profiles;
 using RecruitmentPortal.Domain.Entities;
+using RecruitmentPortal.Domain.Enums;
 using RecruitmentPortal.Persistence.Interfaces;
 
 namespace RecruitmentPortal.API.CQRS.Jobs
@@ -34,7 +35,7 @@ namespace RecruitmentPortal.API.CQRS.Jobs
 
             await _uow.Jobs.AddAsync(job);
             await _uow.CompleteAsync();
-            return new JobDto(job.JobId, job.RecruiterId, job.Title, job.Description, job.Status);
+            return new JobDto(job.JobId, job.RecruiterId, job.Title, job.Description, job.Status, job.Location, job.EmploymentType);
         }
     }
 }

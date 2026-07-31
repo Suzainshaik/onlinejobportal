@@ -30,7 +30,7 @@ namespace RecruitmentPortal.API.CQRS.Jobs
             _uow.Jobs.Update(job);
             await _uow.CompleteAsync();
 
-            return new JobDto(job.JobId, job.RecruiterId, job.Title, job.Description, job.Status);
+            return new JobDto(job.JobId, job.RecruiterId, job.Title, job.Description, job.Status, job.Location, job.EmploymentType);
         }
     }
 }
