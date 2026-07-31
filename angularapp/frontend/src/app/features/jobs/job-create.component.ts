@@ -1,6 +1,8 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { JobService } from '../../services/job.service';
 
 @Component({
   selector: 'app-job-create',
@@ -13,13 +15,16 @@ export class JobCreateComponent {
   title = '';
   description = '';
   location = '';
+  employmentType = 'Full-time';
+
+  constructor(private jobService: JobService, private router: Router) {}
 
   async create() {
-    const token = localStorage.getItem('token');
-    await fetch('/api/jobs', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: token ? `Bearer ${token}` : '' },
-      body: JSON.stringify({ title: this.title, description: this.description, location: this.location })
-    });
+    try {
+      await this.jobService.create({ title: this.title, description: this.description, location: this.location, employmentType: this.employmentType, status: 'Open' });
+      this.router.navigateByUrl('/jobs');
+    } catch (error) {
+      alert('Unable to create job posting. Please try again.');
+    }
   }
 }
